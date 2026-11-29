@@ -156,10 +156,10 @@
     <!-- 2. 메인 콘텐츠 영역 -->
     <main class="flex-1 min-h-0 flex flex-col overflow-hidden relative">
 
-      <!-- TAB 1: 전체 일정표 (좌측 시간표 + 우측 입력/수정 패널) -->
+      <!-- TAB 1: 전체 일정표 (좌측 0~24시 타임라인 + 우측 입력/수정 패널) -->
       <section id="panel-schedule" class="tab-panel flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
 
-        <!-- 좌측: 검색바 + 시간표 매트릭스 -->
+        <!-- 좌측: 검색바 + 0~24시 타임라인 -->
         <div class="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
           <!-- 검색바 -->
           <div class="shrink-0 bg-white border-b border-slate-200 px-3.5 sm:px-5 py-2">
@@ -191,12 +191,9 @@
             </div>
           </div>
 
-          <!-- 시간표 테이블 -->
-          <div id="timetableWrapper" class="flex-1 min-h-0 overflow-auto grid-scroll bg-slate-100/70">
-            <table id="timetableTable" class="w-max min-w-full border-separate border-spacing-0 text-left">
-              <thead id="timetableHead"></thead>
-              <tbody id="timetableBody"></tbody>
-            </table>
+          <!-- 0~24시 캘린더 타임라인 컨테이너 -->
+          <div id="timetableWrapper" class="flex-1 min-h-0 overflow-auto grid-scroll bg-white relative">
+            <div id="calendarGridRoot" class="min-w-[1140px]"></div>
           </div>
         </div>
 
@@ -224,7 +221,6 @@
 
           <!-- 입력/수정 폼 본문 -->
           <form id="scheduleForm" class="flex-1 overflow-y-auto grid-scroll p-4 space-y-3" novalidate>
-            <!-- 날짜 & 구분 -->
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="inputDate" class="block text-[11px] font-extrabold text-slate-600 mb-1">날짜</label>
@@ -262,7 +258,6 @@
               </div>
             </div>
 
-            <!-- 시간 -->
             <div>
               <label for="inputTime" class="block text-[11px] font-extrabold text-slate-600 mb-1">
                 시간 <span class="font-medium text-slate-400">(예: 0600 1200 → 06:00~12:00)</span>
@@ -277,20 +272,18 @@
                 class="w-full px-3 py-2 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-xl font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text"
               />
               <datalist id="commonTimeSlots">
-                <option value="오전"></option>
-                <option value="오후~저녁"></option>
-                <option value="06:00"></option>
+                <option value="06:00~07:00"></option>
                 <option value="06:30~07:30"></option>
-                <option value="07:30~08:00"></option>
+                <option value="07:30~09:00"></option>
                 <option value="08:00~09:00"></option>
                 <option value="09:00~12:00"></option>
                 <option value="09:00~18:00"></option>
+                <option value="13:00~18:00"></option>
                 <option value="18:00~23:00"></option>
                 <option value="23:00~06:00"></option>
               </datalist>
             </div>
 
-            <!-- 할일 / 내용 -->
             <div>
               <label for="inputTitle" class="block text-[11px] font-extrabold text-slate-600 mb-1">할일 / 내용 *</label>
               <input
@@ -303,7 +296,6 @@
               />
             </div>
 
-            <!-- 담당자 -->
             <div>
               <label for="inputAssignee" class="block text-[11px] font-extrabold text-slate-600 mb-1">담당자 *</label>
               <input
@@ -317,7 +309,6 @@
               <div id="assigneePreviewChips" class="mt-1.5 flex flex-wrap gap-1"></div>
             </div>
 
-            <!-- 세부내용 -->
             <div>
               <label for="inputDetail" class="block text-[11px] font-extrabold text-slate-600 mb-1">세부 업무 내용</label>
               <textarea
@@ -329,7 +320,6 @@
               ></textarea>
             </div>
 
-            <!-- 저장 버튼 영역 -->
             <div class="pt-1 flex items-center gap-2">
               <button
                 id="submitBtn"
@@ -416,9 +406,12 @@
 
   <script>
     // =================================================================
-    // [설정] Apps Script 웹앱 URL (반드시 최신 배포 URL로 맞춰주세요)
+    // [설정] Apps Script 웹앱 URL (본인 최신 배포 URL로 맞춰주세요)
     // =================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjEZoR-_FoQMktAmf43llKONNzoJE8vznPyVrBMvaLJjyju-eWvicI0MUs6LT_sGFrTA/exec";
+
+    // 1시간 칸 높이 (px) — 24시간 = 1,344px
+    const HOUR_HEIGHT = 56;
 
     const DATES = [
       { key: "8/2", iso: "2027-08-02", label: "8/2", day: "월" },
@@ -434,17 +427,17 @@
     const KEY_TO_ISO = Object.fromEntries(DATES.map((d) => [d.key, d.iso]));
 
     const CATEGORY_STYLES = {
-      운영: { badge: "bg-blue-50 text-blue-700 border-blue-200", border: "border-l-blue-500" },
-      준비: { badge: "bg-indigo-50 text-indigo-700 border-indigo-200", border: "border-l-indigo-500" },
-      체크인: { badge: "bg-cyan-50 text-cyan-700 border-cyan-200", border: "border-l-cyan-500" },
-      OT: { badge: "bg-violet-50 text-violet-700 border-violet-200", border: "border-l-violet-500" },
-      식사: { badge: "bg-orange-50 text-orange-700 border-orange-200", border: "border-l-orange-500" },
-      보안: { badge: "bg-rose-50 text-rose-700 border-rose-200", border: "border-l-rose-500" },
-      시설: { badge: "bg-emerald-50 text-emerald-700 border-emerald-200", border: "border-l-emerald-500" },
-      교리교육: { badge: "bg-purple-50 text-purple-700 border-purple-200", border: "border-l-purple-500" },
-      행사: { badge: "bg-amber-50 text-amber-700 border-amber-200", border: "border-l-amber-500" },
-      퇴소: { badge: "bg-teal-50 text-teal-700 border-teal-200", border: "border-l-teal-500" },
-      철거: { badge: "bg-slate-100 text-slate-700 border-slate-300", border: "border-l-slate-500" },
+      운영: { bg: "bg-blue-50/95", border: "border-blue-300 border-l-blue-600", badge: "bg-blue-100 text-blue-800" },
+      준비: { bg: "bg-indigo-50/95", border: "border-indigo-300 border-l-indigo-600", badge: "bg-indigo-100 text-indigo-800" },
+      체크인: { bg: "bg-cyan-50/95", border: "border-cyan-300 border-l-cyan-600", badge: "bg-cyan-100 text-cyan-800" },
+      OT: { bg: "bg-violet-50/95", border: "border-violet-300 border-l-violet-600", badge: "bg-violet-100 text-violet-800" },
+      식사: { bg: "bg-orange-50/95", border: "border-orange-300 border-l-orange-500", badge: "bg-orange-100 text-orange-800" },
+      보안: { bg: "bg-rose-50/95", border: "border-rose-300 border-l-rose-600", badge: "bg-rose-100 text-rose-800" },
+      시설: { bg: "bg-emerald-50/95", border: "border-emerald-300 border-l-emerald-600", badge: "bg-emerald-100 text-emerald-800" },
+      교리교육: { bg: "bg-purple-50/95", border: "border-purple-300 border-l-purple-600", badge: "bg-purple-100 text-purple-800" },
+      행사: { bg: "bg-amber-50/95", border: "border-amber-300 border-l-amber-500", badge: "bg-amber-100 text-amber-900" },
+      퇴소: { bg: "bg-teal-50/95", border: "border-teal-300 border-l-teal-600", badge: "bg-teal-100 text-teal-800" },
+      철거: { bg: "bg-slate-100/95", border: "border-slate-300 border-l-slate-600", badge: "bg-slate-200 text-slate-800" },
     };
 
     const state = {
@@ -452,10 +445,11 @@
       schedule: [],
       homestay: [],
       laundry: [],
-      selectedTaskId: null, // null이면 '새 일정 입력' 모드, 값이 있으면 '수정' 모드
+      selectedTaskId: null,
       searchQuery: "",
       homestayFilter: "전체",
       isSubmitting: false,
+      hasScrolledInitially: false,
       toastTimer: null,
     };
 
@@ -473,8 +467,9 @@
 
     function getCategoryStyle(category) {
       return CATEGORY_STYLES[category] || {
-        badge: "bg-slate-100 text-slate-700 border-slate-200",
-        border: "border-l-slate-400",
+        bg: "bg-slate-50/95",
+        border: "border-slate-300 border-l-slate-500",
+        badge: "bg-slate-200 text-slate-700",
       };
     }
 
@@ -510,17 +505,82 @@
       return s;
     }
 
-    function getTimeSortValue(timeStr) {
+    /**
+     * 시간 문자열을 분(0 ~ 1440) 단위 구간 { startMin, endMin }으로 파싱
+     * 숫자가 없는 한글 시간("오전" 등)은 null 반환 -> 상단 '기타/종일' 줄에 표시
+     */
+    function parseTimeRange(timeStr) {
       const s = String(timeStr || "").trim();
-      const hm = s.match(/(\d{1,2})\s*:\s*(\d{2})/);
-      if (hm) return parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
-      if (s.includes("새벽")) return 300;
-      if (s.includes("오전")) return 540;
-      if (s.includes("점심") || s.includes("정오")) return 720;
-      if (s.includes("오후")) return 840;
-      if (s.includes("저녁")) return 1080;
-      if (s.includes("야간") || s.includes("밤")) return 1320;
-      return 9999;
+      const matches = [...s.matchAll(/(\d{1,2})\s*:\s*(\d{2})/g)];
+      if (matches.length === 0) return null;
+
+      const startH = parseInt(matches[0][1], 10);
+      const startM = parseInt(matches[0][2], 10);
+      const startMin = Math.max(0, Math.min(1440, startH * 60 + startM));
+
+      let endMin;
+      if (matches.length >= 2) {
+        const endH = parseInt(matches[1][1], 10);
+        const endM = parseInt(matches[1][2], 10);
+        endMin = endH * 60 + endM;
+        // 23:00~06:00 처럼 자정을 넘기는 경우 당일 24:00까지 표시
+        if (endMin <= startMin) {
+          endMin = 1440;
+        }
+      } else {
+        // 06:00 또는 10:00~ 처럼 시작 시간만 있는 경우 기본 1시간 높이
+        endMin = Math.min(1440, startMin + 60);
+      }
+
+      // 최소 높이 30분 확보
+      if (endMin - startMin < 30) {
+        endMin = Math.min(1440, startMin + 30);
+      }
+      return { startMin, endMin };
+    }
+
+    /**
+     * 같은 날짜 안에서 시간이 겹치는 일정들의 가로 열(col, totalCols) 계산
+     */
+    function layoutOverlappingEvents(events) {
+      const sorted = [...events].sort(
+        (a, b) => a.startMin - b.startMin || (b.endMin - b.startMin) - (a.endMin - a.startMin)
+      );
+      const clusters = [];
+      let currentCluster = [];
+      let clusterEnd = -1;
+
+      for (const ev of sorted) {
+        if (currentCluster.length === 0 || ev.startMin < clusterEnd) {
+          currentCluster.push(ev);
+          clusterEnd = Math.max(clusterEnd, ev.endMin);
+        } else {
+          clusters.push(currentCluster);
+          currentCluster = [ev];
+          clusterEnd = ev.endMin;
+        }
+      }
+      if (currentCluster.length > 0) clusters.push(currentCluster);
+
+      const positioned = [];
+      for (const cluster of clusters) {
+        const colEnds = [];
+        for (const ev of cluster) {
+          let assignedCol = colEnds.findIndex((endTime) => endTime <= ev.startMin);
+          if (assignedCol === -1) {
+            assignedCol = colEnds.length;
+            colEnds.push(ev.endMin);
+          } else {
+            colEnds[assignedCol] = ev.endMin;
+          }
+          ev._col = assignedCol;
+        }
+        const totalCols = colEnds.length;
+        for (const ev of cluster) {
+          positioned.push({ ...ev, _totalCols: totalCols });
+        }
+      }
+      return positioned;
     }
 
     function splitAssignees(str) {
@@ -610,7 +670,7 @@
     }
 
     // =================================================================
-    // 우측 패널 모드 전환 (새 일정 입력 <-> 기존 일정 수정)
+    // 우측 패널 모드 전환
     // =================================================================
     function setSidePanelToNew() {
       state.selectedTaskId = null;
@@ -723,6 +783,13 @@
           renderTimetable();
         }
 
+        // 최초 로드 시 06:00 위치로 부드럽게 스크롤
+        if (!state.hasScrolledInitially) {
+          state.hasScrolledInitially = true;
+          const wrapper = document.getElementById("timetableWrapper");
+          if (wrapper) wrapper.scrollTop = HOUR_HEIGHT * 6;
+        }
+
         renderHomestay();
         renderLaundry();
         setSyncBadge("online", "시트 실시간 연동됨");
@@ -734,11 +801,10 @@
     }
 
     // =================================================================
-    // TAB 1: 시간표 렌더링
+    // TAB 1: 0~24시 캘린더 타임라인 렌더링
     // =================================================================
     function renderTimetable() {
-      const thead = document.getElementById("timetableHead");
-      const tbody = document.getElementById("timetableBody");
+      const root = document.getElementById("calendarGridRoot");
       const countBadge = document.getElementById("searchCountBadge");
 
       const q = state.searchQuery.trim().toLowerCase();
@@ -755,337 +821,96 @@
         countBadge.classList.add("hidden");
       }
 
-      thead.innerHTML = `
-        <tr>
-          <th class="sticky top-0 left-0 z-30 bg-wyd-navy text-white text-xs font-extrabold px-3 py-2.5 border-b border-r border-wyd-navyDark w-[88px] min-w-[88px] text-center">
+      // 숫자 시간 일정 vs 한글/기타 시간 일정 분리
+      const timedByDate = Object.fromEntries(DATES.map((d) => [d.key, []]));
+      const untimedByDate = Object.fromEntries(DATES.map((d) => [d.key, []]));
+      let hasAnyUntimed = false;
+
+      filtered.forEach((task) => {
+        const range = parseTimeRange(task.time);
+        if (range) {
+          timedByDate[task.dateKey].push({ ...task, ...range });
+        } else {
+          untimedByDate[task.dateKey].push(task);
+          hasAnyUntimed = true;
+        }
+      });
+
+      const totalHeight = HOUR_HEIGHT * 24;
+      const gridColsStyle = "grid-template-columns: 64px repeat(8, minmax(132px, 1fr));";
+
+      // 1) 상단 날짜 헤더 (Sticky Top)
+      const headerHtml = `
+        <div class="sticky top-0 z-30 grid bg-wyd-navy text-white border-b border-wyd-navyDark shadow-sm" style="${gridColsStyle}">
+          <div class="sticky left-0 z-40 bg-wyd-navy text-[11px] font-extrabold flex items-center justify-center py-2.5 border-r border-white/15">
             시간
-          </th>
+          </div>
           ${DATES.map((d) => {
             const isWeekend = d.day === "토" || d.day === "일";
             return `
-              <th class="sticky top-0 z-20 bg-wyd-navy text-white px-2.5 py-2 border-b border-r border-white/10 min-w-[140px] sm:min-w-[152px] text-center">
-                <div class="text-xs sm:text-sm font-extrabold tracking-tight">
-                  ${d.label}
-                  <span class="ml-0.5 text-[11px] font-bold ${isWeekend ? "text-amber-300" : "text-blue-200"}">(${d.day})</span>
-                </div>
-              </th>
+              <div class="px-2 py-2.5 text-center border-r border-white/10 text-xs sm:text-sm font-extrabold tracking-tight">
+                ${d.label}
+                <span class="ml-0.5 text-[11px] font-bold ${isWeekend ? "text-amber-300" : "text-blue-200"}">(${d.day})</span>
+              </div>
             `;
           }).join("")}
-        </tr>
+        </div>
       `;
 
-      const timeSlots = Array.from(new Set(filtered.map((t) => t.time))).sort(
-        (a, b) => getTimeSortValue(a) - getTimeSortValue(b) || a.localeCompare(b, "ko")
-      );
-
-      if (timeSlots.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="${DATES.length + 1}" class="py-16 text-center text-slate-400 text-sm font-semibold">
-              ${q ? "검색 조건과 일치하는 일정이 없습니다." : "표시할 일정이 없습니다. 우측 창에서 새 일정을 입력해 보세요."}
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = timeSlots
-        .map((slot) => {
-          const cellsHtml = DATES.map((d) => {
-            const tasks = filtered.filter((t) => t.time === slot && t.dateKey === d.key);
-            if (tasks.length === 0) {
-              return `<td class="border-b border-r border-slate-200/80 bg-white/40 p-1.5 align-top"></td>`;
-            }
-
-            const cardsHtml = tasks
-              .map((task) => {
-                const st = getCategoryStyle(task.category);
-                const isSelected = task.id === state.selectedTaskId;
-                return `
-                  <button
-                    type="button"
-                    data-task-id="${escapeHtml(task.id)}"
-                    class="task-card w-full text-left rounded-xl p-2 border border-l-4 transition-all cursor-pointer ${st.border} ${
-                      isSelected
-                        ? "bg-amber-50 border-amber-400 ring-2 ring-amber-400/40 shadow-sm"
-                        : "bg-white border-slate-200 hover:border-wyd-royal/50 hover:shadow-sm"
-                    }"
-                  >
-                    <div class="flex items-center justify-between gap-1 mb-1">
-                      <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border ${st.badge}">
-                        ${escapeHtml(task.category)}
-                      </span>
-                    </div>
-                    <p class="text-xs font-extrabold text-slate-900 leading-snug line-clamp-2">
-                      ${escapeHtml(task.title)}
-                    </p>
-                    <p class="mt-1 text-[11px] font-medium text-slate-500 truncate">
-                      ${escapeHtml(task.assignee || "담당자 미정")}
-                    </p>
-                  </button>
-                `;
-              })
-              .join("");
-
-            return `
-              <td class="border-b border-r border-slate-200/80 bg-white/70 p-1.5 align-top">
-                <div class="space-y-1.5">${cardsHtml}</div>
-              </td>
-            `;
-          }).join("");
-
-          return `
-            <tr>
-              <th class="sticky left-0 z-10 bg-slate-100 border-b border-r border-slate-200 px-2 py-2.5 text-[11px] font-extrabold text-wyd-navy text-center align-top whitespace-nowrap">
-                ${escapeHtml(slot)}
-              </th>
-              ${cellsHtml}
-            </tr>
-          `;
-        })
-        .join("");
-
-      tbody.querySelectorAll(".task-card").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-task-id");
-          const task = state.schedule.find((t) => t.id === id);
-          if (task) setSidePanelToEdit(task);
-        });
-      });
-    }
-
-    // =================================================================
-    // TAB 2 & 3: 홈스테이 / 빨래 봉사 렌더링
-    // =================================================================
-    function renderHomestay() {
-      const filterBar = document.getElementById("homestayFilterBar");
-      const listEl = document.getElementById("homestayList");
-
-      if (!state.homestay || state.homestay.length === 0) {
-        filterBar.innerHTML = "";
-        listEl.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm font-semibold">구글 시트 '홈스테이' 탭에 등록된 안내 항목이 없습니다.</div>`;
-        return;
-      }
-
-      const items = state.homestay.map((row) => ({
-        category: pickField(row, ["구분", "단계", "분류", "카테고리"]) || "안내",
-        title: pickField(row, ["항목", "제목", "할일", "내용"]) || "",
-        detail: pickField(row, ["세부내용", "설명", "상세내용", "비고", "내용"]),
-        assignee: pickField(row, ["담당자", "담당", "주체"]),
-        schedule: pickField(row, ["일정", "시기", "날짜", "기한"]),
-      }));
-
-      const categories = ["전체", ...Array.from(new Set(items.map((i) => i.category)))];
-      if (!categories.includes(state.homestayFilter)) state.homestayFilter = "전체";
-
-      filterBar.innerHTML = categories
-        .map((cat) => {
-          const active = cat === state.homestayFilter;
-          return `<button type="button" data-hs-cat="${escapeHtml(cat)}" class="hs-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${active ? "bg-wyd-navy text-white border-wyd-navy shadow-sm" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">${escapeHtml(cat)}</button>`;
-        })
-        .join("");
-
-      filterBar.querySelectorAll(".hs-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.homestayFilter = btn.getAttribute("data-hs-cat");
-          renderHomestay();
-        });
-      });
-
-      const filtered = state.homestayFilter === "전체" ? items : items.filter((i) => i.category === state.homestayFilter);
-      listEl.innerHTML = filtered
-        .map((item) => `
-          <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-wyd-royalSoft text-wyd-royal border border-blue-200">${escapeHtml(item.category)}</span>
-              ${item.schedule ? `<span class="text-[11px] font-bold text-slate-500">${escapeHtml(item.schedule)}</span>` : ""}
+      // 2) 한글/기타 시간(오전 등) 상단 보조 줄 (해당 일정이 있을 때만 표시)
+      const untimedRowHtml = hasAnyUntimed
+        ? `
+          <div class="grid bg-slate-50 border-b-2 border-slate-200" style="${gridColsStyle}">
+            <div class="sticky left-0 z-20 bg-slate-100 border-r border-slate-200 flex items-center justify-center text-[10px] font-extrabold text-slate-500 p-1.5 text-center">
+              기타
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
-            ${item.detail && item.detail !== item.title ? `<p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(item.detail)}</p>` : ""}
-            ${item.assignee ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold text-slate-400">담당</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(item.assignee)}</span></div>` : ""}
-          </article>
-        `)
-        .join("");
-    }
-
-    function renderLaundry() {
-      const guidelineList = document.getElementById("laundryGuidelineList");
-      const assignmentList = document.getElementById("laundryAssignmentList");
-
-      if (!state.laundry || state.laundry.length === 0) {
-        guidelineList.innerHTML = `<div class="col-span-full py-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm font-semibold">구글 시트 '빨래봉사' 탭에 등록된 내용이 없습니다.</div>`;
-        assignmentList.innerHTML = "";
-        return;
-      }
-
-      const guidelines = [];
-      const assignments = [];
-
-      state.laundry.forEach((row) => {
-        const type = pickField(row, ["구분", "유형", "분류"]);
-        const round = pickField(row, ["회차", "날짜", "일자", "일정"]);
-        const title = pickField(row, ["항목", "제목", "할일", "내용"]) || round || type;
-        const staff = pickField(row, ["담당자", "담당", "봉사자", "배정"]);
-        const detail = pickField(row, ["세부내용", "설명", "비고", "주의사항", "내용"]);
-
-        if (/원칙|주의|규칙|안내/.test(type) || (!round && !staff)) {
-          guidelines.push({ type: type || "안내", title, detail });
-        } else {
-          assignments.push({ type, round, title, staff, detail });
-        }
-      });
-
-      guidelineList.innerHTML = guidelines.length
-        ? guidelines.map((g) => `
-            <article class="bg-amber-50/70 rounded-2xl border border-amber-200/80 p-4 space-y-1.5">
-              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300/60">${escapeHtml(g.type)}</span>
-              <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(g.title)}</h3>
-              ${g.detail && g.detail !== g.title ? `<p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(g.detail)}</p>` : ""}
-            </article>
-          `).join("")
-        : `<div class="col-span-full py-6 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs font-semibold">등록된 운영 원칙이 없습니다.</div>`;
-
-      assignmentList.innerHTML = assignments.length
-        ? assignments.map((a) => `
-            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${a.round ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-wyd-navy text-white">${escapeHtml(a.round)}</span>` : ""}
-                  ${a.type ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wyd-royalSoft text-wyd-royal">${escapeHtml(a.type)}</span>` : ""}
+            ${DATES.map((d) => {
+              const list = untimedByDate[d.key];
+              return `
+                <div class="border-r border-slate-200 p-1 space-y-1">
+                  ${list
+                    .map((task) => {
+                      const st = getCategoryStyle(task.category);
+                      const isSelected = task.id === state.selectedTaskId;
+                      return `
+                        <button
+                          type="button"
+                          data-task-id="${escapeHtml(task.id)}"
+                          class="task-card w-full text-left rounded-lg px-2 py-1 border border-l-4 transition-all cursor-pointer ${st.bg} ${st.border} ${
+                            isSelected ? "ring-2 ring-amber-400 !bg-amber-50" : "hover:brightness-95"
+                          }"
+                        >
+                          <div class="text-[10px] font-bold text-slate-500 truncate">${escapeHtml(task.time)}</div>
+                          <div class="text-[11px] font-extrabold text-slate-900 truncate">${escapeHtml(task.title)}</div>
+                        </button>
+                      `;
+                    })
+                    .join("")}
                 </div>
-                <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(a.title)}</h3>
-                ${a.detail && a.detail !== a.title ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.detail)}</p>` : ""}
-              </div>
-              ${a.staff ? `<div class="flex flex-wrap gap-1.5 shrink-0">${splitAssignees(a.staff).map((n) => `<span class="px-2.5 py-1 rounded-xl bg-wyd-navySoft text-wyd-navy text-xs font-bold">${escapeHtml(n)}</span>`).join("")}</div>` : ""}
-            </article>
-          `).join("")
-        : `<div class="py-6 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs font-semibold">등록된 회차별 배정 내역이 없습니다.</div>`;
-    }
+              `;
+            }).join("")}
+          </div>
+        `
+        : "";
 
-    // =================================================================
-    // 탭 전환 & 우측 폼 제출 (추가 / 수정)
-    // =================================================================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const isActive = btn.getAttribute("data-tab") === tabName;
-        btn.setAttribute("aria-selected", String(isActive));
-        btn.className = isActive
-          ? "tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-wyd-navy text-white shadow-sm"
-          : "tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
-      });
-      document.querySelectorAll(".tab-panel").forEach((panel) => {
-        panel.classList.toggle("hidden", panel.id !== `panel-${tabName}`);
-      });
-    }
+      // 3) 00:00 ~ 24:00 타임라인 본문
+      const hourLabelsHtml = Array.from({ length: 24 }, (_, h) => {
+        const label = `${String(h).padStart(2, "0")}:00`;
+        return `
+          <div class="border-b border-slate-200 flex items-start justify-center pt-1 text-[11px] font-bold text-slate-500" style="height: ${HOUR_HEIGHT}px;">
+            ${label}
+          </div>
+        `;
+      }).join("");
 
-    async function handleFormSubmit(e) {
-      e.preventDefault();
-      if (state.isSubmitting) return;
+      const hourGridLinesHtml = Array.from({ length: 24 }, () => `
+        <div class="border-b border-slate-200 relative" style="height: ${HOUR_HEIGHT}px;">
+          <div class="absolute left-0 right-0 top-1/2 border-t border-dashed border-slate-100 pointer-events-none"></div>
+        </div>
+      `).join("");
 
-      const dateVal = document.getElementById("inputDate").value.trim();
-      const timeInputEl = document.getElementById("inputTime");
-      const timeVal = formatTimeInput(timeInputEl.value);
-      timeInputEl.value = timeVal;
-
-      const categoryVal = document.getElementById("inputCategory").value.trim() || "운영";
-      const titleVal = document.getElementById("inputTitle").value.trim();
-      const assigneeVal = document.getElementById("inputAssignee").value.trim();
-      const detailVal = document.getElementById("inputDetail").value.trim();
-
-      if (!dateVal) return showToast("날짜를 선택해 주세요.", "warning");
-      if (!timeVal) return showToast("시간을 입력해 주세요.", "warning");
-      if (!titleVal) return showToast("할일 / 내용을 입력해 주세요.", "warning");
-      if (!assigneeVal) return showToast("담당자를 입력해 주세요.", "warning");
-
-      const normalizedDate = normalizeDateKey(dateVal);
-      const editingTask = state.selectedTaskId
-        ? state.schedule.find((t) => t.id === state.selectedTaskId)
-        : null;
-      const isEditMode = Boolean(editingTask && editingTask.rowIndex >= 2);
-
-      setSubmitLoading(true);
-      showToast(isEditMode ? "수정 내용을 시트에 저장 중..." : "새 일정을 시트에 저장 중...", "info", 3000);
-
-      try {
-        const payload = {
-          action: isEditMode ? "update" : "add",
-          rowIndex: isEditMode ? editingTask.rowIndex : null,
-          date: normalizedDate,
-          time: timeVal,
-          task: titleVal,
-          staff: assigneeVal,
-          category: categoryVal,
-          detail: detailVal,
-        };
-
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-        });
-
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        await loadAllData(
-          isEditMode
-            ? { rowIndex: editingTask.rowIndex }
-            : { dateKey: normalizedDate, time: timeVal, title: titleVal }
-        );
-
-        if (!isEditMode) {
-          setSidePanelToNew();
-        }
-        showToast(isEditMode ? "일정이 수정되었습니다!" : "새 일정이 추가되었습니다!", "success");
-      } catch (err) {
-        console.error("저장 오류:", err);
-        showToast("저장 중 오류가 발생했습니다.", "error", 4000);
-      } finally {
-        setSubmitLoading(false);
-      }
-    }
-
-    // =================================================================
-    // 초기화
-    // =================================================================
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
-      });
-
-      document.getElementById("refreshBtn").addEventListener("click", async () => {
-        await loadAllData();
-        showToast("최신 시트 데이터로 새로고침되었습니다.", "success", 2200);
-      });
-
-      document.getElementById("scheduleForm").addEventListener("submit", handleFormSubmit);
-      document.getElementById("resetToNewBtn").addEventListener("click", setSidePanelToNew);
-      document.getElementById("cancelEditBtn").addEventListener("click", setSidePanelToNew);
-
-      document.getElementById("inputTime").addEventListener("blur", (e) => {
-        e.target.value = formatTimeInput(e.target.value);
-      });
-      document.getElementById("inputAssignee").addEventListener("input", (e) => {
-        renderAssigneeChips(e.target.value);
-      });
-
-      const searchInput = document.getElementById("scheduleSearchInput");
-      const clearBtn = document.getElementById("clearSearchBtn");
-      searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        clearBtn.classList.toggle("hidden", !state.searchQuery);
-        renderTimetable();
-      });
-      clearBtn.addEventListener("click", () => {
-        state.searchQuery = "";
-        searchInput.value = "";
-        clearBtn.classList.add("hidden");
-        renderTimetable();
-        searchInput.focus();
-      });
-
-      loadAllData();
-    });
-  </script>
-</body>
-</html>
+      const dayColumnsHtml = DATES.map((d) => {
+        const laidOut = layoutOverlappingEvents(timedByDate[d.key]);
+        const eventsHtml = laidOut
+          .map((ev) => {
+            const topPx = (ev.startMin
