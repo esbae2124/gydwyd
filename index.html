@@ -156,7 +156,7 @@
     <!-- 2. 메인 콘텐츠 영역 -->
     <main class="flex-1 min-h-0 flex flex-col overflow-hidden relative">
 
-      <!-- TAB 1: 전체 일정표 (좌측 0~24시 타임라인 + 우측 입력/수정 패널) -->
+      <!-- TAB 1: 전체 일정표 (좌측 0~24시 타임라인 + 우측/하단 접기·펴기 패널) -->
       <section id="panel-schedule" class="tab-panel flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
 
         <!-- 좌측: 검색바 + 0~24시 타임라인 -->
@@ -186,7 +186,16 @@
                 <span id="searchCountBadge" class="hidden px-2.5 py-1 rounded-full bg-wyd-royalSoft text-wyd-royal border border-blue-200 font-bold">
                   0건 일치
                 </span>
-                <span class="text-slate-400">일정 칸을 클릭하면 우측에서 수정할 수 있습니다</span>
+                <span class="text-slate-400">일정 칸을 클릭하면 입력창에서 수정할 수 있습니다</span>
+
+                <!-- PC에서 우측 패널이 접혀 있을 때만 보이는 열기 버튼 -->
+                <button
+                  id="pcOpenPanelBtn"
+                  type="button"
+                  class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-wyd-royal hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer"
+                >
+                  <span>+ 입력창 열기</span>
+                </button>
               </div>
             </div>
           </div>
@@ -197,10 +206,16 @@
           </div>
         </div>
 
-        <!-- 우측: 새 일정 입력 / 기존 일정 수정 사이드 패널 -->
-        <aside class="shrink-0 w-full lg:w-[350px] xl:w-[380px] max-h-[46dvh] lg:max-h-none bg-white border-t-2 lg:border-t-0 lg:border-l border-slate-200 flex flex-col overflow-hidden shadow-[0_-4px_16px_rgba(15,23,42,0.06)] lg:shadow-none z-30">
-          <!-- 패널 헤더 -->
-          <div id="sidePanelHeader" class="shrink-0 px-4 py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2">
+        <!-- 우측(PC) / 하단(모바일): 새 일정 입력 / 기존 일정 수정 패널 -->
+        <aside
+          id="sidePanel"
+          class="shrink-0 w-full lg:w-[350px] xl:w-[380px] bg-white border-t-2 lg:border-t-0 lg:border-l border-slate-200 flex flex-col overflow-hidden shadow-[0_-4px_16px_rgba(15,23,42,0.08)] lg:shadow-none z-30 transition-all"
+        >
+          <!-- 패널 헤더 (모바일에서는 헤더 클릭으로도 접기/펴기 가능) -->
+          <div
+            id="sidePanelHeader"
+            class="shrink-0 px-4 py-2.5 sm:py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2 cursor-pointer lg:cursor-default"
+          >
             <div class="flex items-center gap-2 min-w-0">
               <span id="panelModeBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-wyd-royal text-white shrink-0">
                 새 일정
@@ -210,17 +225,32 @@
               </h2>
             </div>
 
-            <button
-              id="resetToNewBtn"
-              type="button"
-              class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer"
-            >
-              <span>+ 새 일정</span>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="resetToNewBtn"
+                type="button"
+                class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer"
+              >
+                <span>+ 새 일정</span>
+              </button>
+
+              <!-- 접기/펴기 토글 버튼 -->
+              <button
+                id="togglePanelBtn"
+                type="button"
+                aria-expanded="true"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer"
+              >
+                <span id="togglePanelLabel">접기</span>
+                <svg id="togglePanelChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <!-- 입력/수정 폼 본문 -->
-          <form id="scheduleForm" class="flex-1 overflow-y-auto grid-scroll p-4 space-y-3" novalidate>
+          <form id="scheduleForm" class="flex-1 max-h-[45dvh] lg:max-h-none overflow-y-auto grid-scroll p-4 space-y-3" novalidate>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="inputDate" class="block text-[11px] font-extrabold text-slate-600 mb-1">날짜</label>
@@ -406,11 +436,10 @@
 
   <script>
     // =================================================================
-    // [설정] Apps Script 웹앱 URL (본인 최신 배포 URL로 맞춰주세요)
+    // [설정] Apps Script 웹앱 URL
     // =================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjEZoR-_FoQMktAmf43llKONNzoJE8vznPyVrBMvaLJjyju-eWvicI0MUs6LT_sGFrTA/exec";
 
-    // 1시간 칸 높이 (px) — 24시간 = 1,344px
     const HOUR_HEIGHT = 56;
 
     const DATES = [
@@ -448,6 +477,7 @@
       selectedTaskId: null,
       searchQuery: "",
       homestayFilter: "전체",
+      isPanelOpen: window.innerWidth >= 1024, // PC는 기본 펼침, 모바일은 기본 접힘
       isSubmitting: false,
       hasScrolledInitially: false,
       toastTimer: null,
@@ -505,10 +535,6 @@
       return s;
     }
 
-    /**
-     * 시간 문자열을 분(0 ~ 1440) 단위 구간 { startMin, endMin }으로 파싱
-     * 숫자가 없는 한글 시간("오전" 등)은 null 반환 -> 상단 '기타/종일' 줄에 표시
-     */
     function parseTimeRange(timeStr) {
       const s = String(timeStr || "").trim();
       const matches = [...s.matchAll(/(\d{1,2})\s*:\s*(\d{2})/g)];
@@ -523,25 +549,15 @@
         const endH = parseInt(matches[1][1], 10);
         const endM = parseInt(matches[1][2], 10);
         endMin = endH * 60 + endM;
-        // 23:00~06:00 처럼 자정을 넘기는 경우 당일 24:00까지 표시
-        if (endMin <= startMin) {
-          endMin = 1440;
-        }
+        if (endMin <= startMin) endMin = 1440;
       } else {
-        // 06:00 또는 10:00~ 처럼 시작 시간만 있는 경우 기본 1시간 높이
         endMin = Math.min(1440, startMin + 60);
       }
 
-      // 최소 높이 30분 확보
-      if (endMin - startMin < 30) {
-        endMin = Math.min(1440, startMin + 30);
-      }
+      if (endMin - startMin < 30) endMin = Math.min(1440, startMin + 30);
       return { startMin, endMin };
     }
 
-    /**
-     * 같은 날짜 안에서 시간이 겹치는 일정들의 가로 열(col, totalCols) 계산
-     */
     function layoutOverlappingEvents(events) {
       const sorted = [...events].sort(
         (a, b) => a.startMin - b.startMin || (b.endMin - b.startMin) - (a.endMin - a.startMin)
@@ -597,6 +613,44 @@
         }
       }
       return "";
+    }
+
+    // =================================================================
+    // 입력창 접기 / 펴기 제어 (모바일 & PC 반응형)
+    // =================================================================
+    function applyPanelVisibility() {
+      const sidePanel = document.getElementById("sidePanel");
+      const form = document.getElementById("scheduleForm");
+      const toggleBtn = document.getElementById("togglePanelBtn");
+      const toggleLabel = document.getElementById("togglePanelLabel");
+      const chevron = document.getElementById("togglePanelChevron");
+      const pcOpenBtn = document.getElementById("pcOpenPanelBtn");
+
+      const isDesktop = window.innerWidth >= 1024;
+      toggleBtn.setAttribute("aria-expanded", String(state.isPanelOpen));
+
+      if (isDesktop) {
+        // PC: 접으면 우측 패널 전체를 숨겨 시간표를 넓히고, 상단에 '입력창 열기' 버튼 표시
+        form.classList.remove("hidden");
+        sidePanel.classList.toggle("hidden", !state.isPanelOpen);
+        pcOpenBtn.classList.toggle("hidden", state.isPanelOpen);
+        pcOpenBtn.classList.toggle("inline-flex", !state.isPanelOpen);
+        toggleLabel.textContent = "접기";
+        chevron.className = "w-3.5 h-3.5 transition-transform duration-200 -rotate-90";
+      } else {
+        // 모바일: 접으면 하단 헤더 바만 남기고 폼 숨김
+        sidePanel.classList.remove("hidden");
+        pcOpenBtn.classList.add("hidden");
+        pcOpenBtn.classList.remove("inline-flex");
+        form.classList.toggle("hidden", !state.isPanelOpen);
+        toggleLabel.textContent = state.isPanelOpen ? "접기" : "펴기";
+        chevron.className = `w-3.5 h-3.5 transition-transform duration-200 ${state.isPanelOpen ? "" : "rotate-180"}`;
+      }
+    }
+
+    function setPanelOpen(open) {
+      state.isPanelOpen = open;
+      applyPanelVisibility();
     }
 
     // =================================================================
@@ -670,13 +724,13 @@
     }
 
     // =================================================================
-    // 우측 패널 모드 전환
+    // 우측/하단 패널 모드 전환
     // =================================================================
     function setSidePanelToNew() {
       state.selectedTaskId = null;
 
       document.getElementById("sidePanelHeader").className =
-        "shrink-0 px-4 py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2";
+        "shrink-0 px-4 py-2.5 sm:py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2 cursor-pointer lg:cursor-default";
       document.getElementById("panelModeBadge").className =
         "px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-wyd-royal text-white shrink-0";
       document.getElementById("panelModeBadge").textContent = "새 일정";
@@ -703,7 +757,7 @@
       state.selectedTaskId = task.id;
 
       document.getElementById("sidePanelHeader").className =
-        "shrink-0 px-4 py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2";
+        "shrink-0 px-4 py-2.5 sm:py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2 cursor-pointer lg:cursor-default";
       document.getElementById("panelModeBadge").className =
         "px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-white shrink-0";
       document.getElementById("panelModeBadge").textContent = "수정 모드";
@@ -724,6 +778,8 @@
       document.getElementById("inputDetail").value = task.detail || "";
       renderAssigneeChips(task.assignee || "");
 
+      // 접혀 있었다면 자동으로 펼치기
+      setPanelOpen(true);
       renderTimetable();
     }
 
@@ -783,7 +839,6 @@
           renderTimetable();
         }
 
-        // 최초 로드 시 06:00 위치로 부드럽게 스크롤
         if (!state.hasScrolledInitially) {
           state.hasScrolledInitially = true;
           const wrapper = document.getElementById("timetableWrapper");
@@ -821,7 +876,6 @@
         countBadge.classList.add("hidden");
       }
 
-      // 숫자 시간 일정 vs 한글/기타 시간 일정 분리
       const timedByDate = Object.fromEntries(DATES.map((d) => [d.key, []]));
       const untimedByDate = Object.fromEntries(DATES.map((d) => [d.key, []]));
       let hasAnyUntimed = false;
@@ -839,7 +893,6 @@
       const totalHeight = HOUR_HEIGHT * 24;
       const gridColsStyle = "grid-template-columns: 64px repeat(8, minmax(132px, 1fr));";
 
-      // 1) 상단 날짜 헤더 (Sticky Top)
       const headerHtml = `
         <div class="sticky top-0 z-30 grid bg-wyd-navy text-white border-b border-wyd-navyDark shadow-sm" style="${gridColsStyle}">
           <div class="sticky left-0 z-40 bg-wyd-navy text-[11px] font-extrabold flex items-center justify-center py-2.5 border-r border-white/15">
@@ -857,7 +910,6 @@
         </div>
       `;
 
-      // 2) 한글/기타 시간(오전 등) 상단 보조 줄 (해당 일정이 있을 때만 표시)
       const untimedRowHtml = hasAnyUntimed
         ? `
           <div class="grid bg-slate-50 border-b-2 border-slate-200" style="${gridColsStyle}">
@@ -893,7 +945,6 @@
         `
         : "";
 
-      // 3) 00:00 ~ 24:00 타임라인 본문
       const hourLabelsHtml = Array.from({ length: 24 }, (_, h) => {
         const label = `${String(h).padStart(2, "0")}:00`;
         return `
@@ -960,7 +1011,6 @@
 
       const bodyHtml = `
         <div class="grid" style="${gridColsStyle}">
-          <!-- 좌측 00:00 ~ 23:00 시간 눈금 (Sticky Left) -->
           <div class="sticky left-0 z-20 bg-slate-50 border-r border-slate-200" style="height: ${totalHeight}px;">
             ${hourLabelsHtml}
           </div>
@@ -970,7 +1020,6 @@
 
       root.innerHTML = headerHtml + untimedRowHtml + bodyHtml;
 
-      // 카드 클릭 시 우측 수정 패널에 로드
       root.querySelectorAll(".task-card").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-task-id");
@@ -1089,7 +1138,7 @@
     }
 
     // =================================================================
-    // 탭 전환 & 우측 폼 제출 (추가 / 수정)
+    // 탭 전환 & 폼 제출
     // =================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
@@ -1175,6 +1224,23 @@
     // 초기화
     // =================================================================
     document.addEventListener("DOMContentLoaded", () => {
+      applyPanelVisibility();
+      window.addEventListener("resize", applyPanelVisibility);
+
+      // 접기 / 펴기 이벤트
+      document.getElementById("togglePanelBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setPanelOpen(!state.isPanelOpen);
+      });
+      document.getElementById("sidePanelHeader").addEventListener("click", () => {
+        if (window.innerWidth < 1024) {
+          setPanelOpen(!state.isPanelOpen);
+        }
+      });
+      document.getElementById("pcOpenPanelBtn").addEventListener("click", () => {
+        setPanelOpen(true);
+      });
+
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
@@ -1185,13 +1251,16 @@
       });
 
       document.getElementById("scheduleForm").addEventListener("submit", handleFormSubmit);
-      document.getElementById("resetToNewBtn").addEventListener("click", setSidePanelToNew);
+      document.getElementById("resetToNewBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSidePanelToNew();
+      });
       document.getElementById("cancelEditBtn").addEventListener("click", setSidePanelToNew);
 
       document.getElementById("inputTime").addEventListener("blur", (e) => {
         e.target.value = formatTimeInput(e.target.value);
       });
-      document.getElementById("inputAssignee").addEventListener("input", (e) => {
+document.getElementById("inputAssignee").addEventListener("input", (e) => {
         renderAssigneeChips(e.target.value);
       });
 
