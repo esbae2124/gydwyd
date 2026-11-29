@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 서울 WYD 본당 봉사 일정표</title>
 
-<!-- 즐겨찾기 및 브라우저 탭 아이콘 (WYD) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E">
+  <!-- 즐겨찾기 및 브라우저 탭 아이콘 (WYD 파란색 그라데이션 SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E" />
+
+  <!-- 카카오톡·SNS 공유 미리보기 (OG 메타태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 서울 WYD 본당 봉사 일정표" />
+  <meta property="og:description" content="8월 2일(월)~8월 9일(월) 봉사 일정, 담당자 확인, 홈스테이 및 빨래 봉사 실시간 안내" />
+  <!-- 썸네일 이미지(og-image.png)를 깃허브 저장소에 올린 뒤 아래 주석을 해제하고 주소를 입력하세요 -->
+  <!-- <meta property="og:image" content="https://아이디.github.io/저장소이름/og-image.png" /> -->
 
   <!-- Pretendard & Noto Sans KR 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -88,6 +95,21 @@
       animation: modalFadeIn 0.18s ease-out forwards;
     }
 
+    /* 토스트 등장 애니메이션 */
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .animate-toast {
+      animation: toastSlideIn 0.22s ease-out forwards;
+    }
+
     /* 2줄 말줄임 */
     .line-clamp-2 {
       display: -webkit-box;
@@ -118,7 +140,7 @@
                 2027 서울 WYD 본당 봉사 일정표
               </h1>
               <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
-                8/2(월) ~ 8/9(월) · 현장 봉사자 실시간 안내
+                8월 2일(월) ~ 8월 9일(월)
               </p>
             </div>
           </div>
@@ -191,9 +213,159 @@
            TAB 1: 전체 일정표 (8/2 월 ~ 8/9 월)
            --------------------------------------------------------------- -->
       <section id="panel-schedule" class="tab-panel flex-1 min-h-0 flex flex-col overflow-hidden">
+
+        <!-- [신규] 빠른 일정 입력 바 (접기/펼치기 가능, 기본 펼침) -->
+        <div class="shrink-0 bg-gradient-to-b from-wyd-navySoft/80 to-white border-b border-slate-200 px-3.5 sm:px-5 py-2">
+          <div class="max-w-6xl mx-auto">
+            <!-- 헤더 / 접기 토글 버튼 -->
+            <div class="flex items-center justify-between gap-2">
+              <button
+                id="toggleQuickAddBtn"
+                type="button"
+                aria-expanded="true"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-wyd-navy hover:text-wyd-royal transition-colors cursor-pointer py-0.5"
+              >
+                <span class="w-5 h-5 rounded-lg bg-wyd-royal text-white flex items-center justify-center text-xs font-black shadow-sm">+</span>
+                <span>일정 바로 입력</span>
+                <span id="quickAddModeHint" class="hidden sm:inline text-[11px] font-semibold text-slate-400">
+                  (입력하면 아래 시간표에 즉시 추가됩니다)
+                </span>
+                <svg id="quickAddChevron" class="w-4 h-4 text-slate-500 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <span id="scriptStatusPill" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border"></span>
+            </div>
+
+            <!-- 입력 폼 본문 (반응형 그리드) -->
+            <form id="quickAddForm" class="mt-2 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-12 gap-1.5 sm:gap-2 items-center" novalidate>
+              <!-- 날짜 선택 -->
+              <div class="col-span-1 sm:col-span-2 lg:col-span-2">
+                <label for="inputDate" class="sr-only">날짜</label>
+                <select
+                  id="inputDate"
+                  name="date"
+                  class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal"
+                >
+                  <option value="8/2">8/2 (월)</option>
+                  <option value="8/3">8/3 (화)</option>
+                  <option value="8/4">8/4 (수)</option>
+                  <option value="8/5">8/5 (목)</option>
+                  <option value="8/6">8/6 (금)</option>
+                  <option value="8/7">8/7 (토)</option>
+                  <option value="8/8">8/8 (일)</option>
+                  <option value="8/9">8/9 (월)</option>
+                </select>
+              </div>
+
+              <!-- 시간 입력 + datalist -->
+              <div class="col-span-1 sm:col-span-2 lg:col-span-2">
+                <label for="inputTime" class="sr-only">시간</label>
+                <input
+                  id="inputTime"
+                  name="time"
+                  type="text"
+                  list="commonTimeSlots"
+                  placeholder="시간 (예: 09:00~12:00)"
+                  required
+                  class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text"
+                />
+                <datalist id="commonTimeSlots">
+                  <option value="오전"></option>
+                  <option value="오후~저녁"></option>
+                  <option value="06:00"></option>
+                  <option value="06:30~07:30"></option>
+                  <option value="07:30~08:00"></option>
+                  <option value="08:00~09:00"></option>
+                  <option value="09:00~12:00"></option>
+                  <option value="09:00~18:00"></option>
+                  <option value="18:00~23:00"></option>
+                  <option value="23:00~06:00"></option>
+                </datalist>
+              </div>
+
+              <!-- 구분 선택 -->
+              <div class="col-span-1 sm:col-span-2 lg:col-span-1">
+                <label for="inputCategory" class="sr-only">구분</label>
+                <select
+                  id="inputCategory"
+                  name="category"
+                  class="w-full px-2 py-2 text-xs bg-white border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal"
+                >
+                  <option value="운영" selected>운영</option>
+                  <option value="준비">준비</option>
+                  <option value="체크인">체크인</option>
+                  <option value="OT">OT</option>
+                  <option value="식사">식사</option>
+                  <option value="보안">보안</option>
+                  <option value="시설">시설</option>
+                  <option value="교리교육">교리교육</option>
+                  <option value="행사">행사</option>
+                  <option value="퇴소">퇴소</option>
+                  <option value="철거">철거</option>
+                </select>
+              </div>
+
+              <!-- 내용/할일 (필수) -->
+              <div class="col-span-1 sm:col-span-3 lg:col-span-2">
+                <label for="inputTitle" class="sr-only">내용/할일</label>
+                <input
+                  id="inputTitle"
+                  name="title"
+                  type="text"
+                  placeholder="할일 / 내용 (필수)"
+                  required
+                  class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text"
+                />
+              </div>
+
+              <!-- 담당자 (필수) -->
+              <div class="col-span-1 sm:col-span-3 lg:col-span-2">
+                <label for="inputAssignee" class="sr-only">담당자</label>
+                <input
+                  id="inputAssignee"
+                  name="assignee"
+                  type="text"
+                  placeholder="담당자 (쉼표 구분, 필수)"
+                  required
+                  class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text"
+                />
+              </div>
+
+              <!-- 세부내용 (선택) -->
+              <div class="col-span-1 sm:col-span-4 lg:col-span-2">
+                <label for="inputDetail" class="sr-only">세부내용</label>
+                <input
+                  id="inputDetail"
+                  name="detail"
+                  type="text"
+                  placeholder="세부내용 (선택)"
+                  class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text"
+                />
+              </div>
+
+              <!-- 추가 및 저장 버튼 -->
+              <div class="col-span-2 sm:col-span-2 lg:col-span-1">
+                <button
+                  id="quickAddSubmitBtn"
+                  type="submit"
+                  class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-wyd-royal hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <svg id="submitSpinner" class="hidden w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                  </svg>
+                  <span id="submitBtnLabel">+ 추가 및 저장</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
         <!-- 검색바 & 카테고리 안내 -->
         <div class="shrink-0 bg-white border-b border-slate-200 px-3.5 sm:px-5 py-2">
-          <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center gap-2">
+          <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
             <div class="relative flex-1">
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -202,7 +374,7 @@
                 id="scheduleSearchInput"
                 type="text"
                 placeholder="담당자 이름 또는 할일 검색 (예: 보안, 교리교육, 조식)"
-                class="w-full pl-9 pr-16 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal transition-all select-text"
+                class="w-full pl-9 pr-16 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal transition-all select-text"
               />
               <button
                 id="clearSearchBtn"
@@ -234,9 +406,9 @@
           id="bottomDrawer"
           class="shrink-0 bg-white border-t-2 border-wyd-navy/20 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] z-30"
         >
-          <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-3">
+          <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-2.5 sm:py-3">
             <!-- 미선택 상태 -->
-            <div id="drawerEmpty" class="flex items-center justify-between gap-3 py-1.5">
+            <div id="drawerEmpty" class="flex items-center justify-between gap-3 py-1">
               <div class="flex items-center gap-2.5 text-slate-500">
                 <div class="w-8 h-8 rounded-xl bg-wyd-navySoft text-wyd-navy flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -265,7 +437,7 @@
                   type="button"
                   class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-wyd-royal hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
                 >
-                  <span>상세 내용 크게 보기</span>
+                  <span>크게 보기</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                   </svg>
@@ -402,12 +574,28 @@
   </div>
 
   <!-- =================================================================
-       4. 자바스크립트 (구글 시트 실시간 연동 + CSV 파서 + UI 렌더링)
+       4. 토스트 알림 메시지 (alert 대신 사용)
+       ================================================================= -->
+  <div
+    id="toastContainer"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] sm:max-w-md pointer-events-none"
+    role="status"
+    aria-live="polite"
+  >
+    <div id="toastBox" class="animate-toast flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold">
+      <span id="toastDot" class="w-2 h-2 rounded-full shrink-0"></span>
+      <span id="toastMessage" class="leading-snug break-keep"></span>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       5. 자바스크립트 (구글 시트 실시간 읽기 + Apps Script 저장 + UI 렌더링)
        ================================================================= -->
   <script>
     // =================================================================
-    // [설정] 구글 스프레드시트 연동 URL
+    // [설정] 구글 스프레드시트 읽기 URL & Apps Script 쓰기(저장) 웹앱 URL
     // =================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7trqKu0G9eqQXpFb1C_caPhr8WAo-1jRoceBJiljctK3h8Fsd40Wy7Kbfn-evXUacWw/exec"; // 구글 시트 영구 저장을 원할 때 Apps Script 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 입력하세요.
     const SHEET_URL_OR_ID = "https://docs.google.com/spreadsheets/d/134j_jlQfJoqbLb0uVjtnTOrghibZlm5OAxCZGb3qWK4/edit?usp=sharing";
 
     // 표시할 8일간 공식 날짜 컬럼 (2027년 8월 2일 월요일 ~ 8월 9일 월요일)
@@ -541,11 +729,56 @@
       searchQuery: "",
       homestayFilter: "전체",
       isLiveSynced: false,
+      quickAddExpanded: true,
+      isSubmitting: false,
     };
+
+    let toastTimer = null;
 
     // =================================================================
     // 유틸리티 함수
     // =================================================================
+
+    /**
+     * 토스트 메시지 표시 (type: 'success' | 'info' | 'warning' | 'error')
+     */
+    function showToast(message, type = "info", duration = 3800) {
+      const container = document.getElementById("toastContainer");
+      const box = document.getElementById("toastBox");
+      const dot = document.getElementById("toastDot");
+      const msgEl = document.getElementById("toastMessage");
+
+      const styles = {
+        success: {
+          box: "bg-emerald-900 text-white border-emerald-700",
+          dot: "bg-emerald-400",
+        },
+        info: {
+          box: "bg-wyd-navy text-white border-wyd-navyDark",
+          dot: "bg-sky-400",
+        },
+        warning: {
+          box: "bg-amber-900 text-amber-50 border-amber-700",
+          dot: "bg-amber-400",
+        },
+        error: {
+          box: "bg-rose-900 text-white border-rose-700",
+          dot: "bg-rose-400",
+        },
+      };
+
+      const style = styles[type] || styles.info;
+      box.className = `animate-toast flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold ${style.box}`;
+      dot.className = `w-2 h-2 rounded-full shrink-0 ${style.dot}`;
+      msgEl.textContent = message;
+
+      container.classList.remove("hidden");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add("hidden");
+      }, duration);
+    }
 
     /**
      * 구글 시트 URL 또는 ID에서 스프레드시트 ID 추출
@@ -565,7 +798,6 @@
       let field = "";
       let inQuotes = false;
 
-      // BOM 제거
       const cleanText = text.replace(/^\uFEFF/, "");
 
       for (let i = 0; i < cleanText.length; i++) {
@@ -576,7 +808,7 @@
           if (char === '"') {
             if (nextChar === '"') {
               field += '"';
-              i++; // 이스케이프된 따옴표 건너뜀
+              i++;
             } else {
               inQuotes = false;
             }
@@ -606,7 +838,6 @@
         }
       }
 
-      // 마지막 필드/행 추가
       if (field.length > 0 || row.length > 0) {
         row.push(field.trim());
         rows.push(row);
@@ -633,12 +864,10 @@
     function normalizeDateKey(rawDate) {
       if (!rawDate) return "";
       const str = String(rawDate).trim();
-      // YYYY-MM-DD 또는 YYYY.MM.DD 또는 YYYY/MM/DD
       const ymdMatch = str.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
       if (ymdMatch) {
         return `${parseInt(ymdMatch[2], 10)}/${parseInt(ymdMatch[3], 10)}`;
       }
-      // M/D, M-D, M.D, M월 D일
       const mdMatch = str.match(/(\d{1,2})\s*(?:\/|-|\.|월)\s*(\d{1,2})/);
       if (mdMatch) {
         return `${parseInt(mdMatch[1], 10)}/${parseInt(mdMatch[2], 10)}`;
@@ -652,34 +881,29 @@
     function getTimeSortWeight(timeStr) {
       const s = String(timeStr || "").trim();
 
-      // 숫자 시간 패턴 (예: 06:30~07:30, 06:00, 10:00~)
       const rangeMatch = s.match(/(\d{1,2}):(\d{2})(?:\s*[~-]\s*(\d{1,2}):(\d{2}))?/);
       if (rangeMatch) {
         const startMin = parseInt(rangeMatch[1], 10) * 60 + parseInt(rangeMatch[2], 10);
         let endMin = startMin;
         if (rangeMatch[3] !== undefined) {
           endMin = parseInt(rangeMatch[3], 10) * 60 + parseInt(rangeMatch[4], 10);
-          if (endMin < startMin) endMin += 1440; // 자정 넘김 (예: 23:00~06:00)
+          if (endMin < startMin) endMin += 1440;
         } else if (s.includes("~") || s.includes("-")) {
           endMin = startMin + 120;
         }
         return startMin * 10000 + endMin;
       }
 
-      // 한글 시간대 라벨 논리적 위치 매핑
       if (s.includes("새벽")) return 300 * 10000;
-      if (s.includes("오전")) return 570 * 10000;      // 09:00~24:00 다음, 10:00~ 이전
+      if (s.includes("오전")) return 570 * 10000;
       if (s.includes("점심")) return 720 * 10000;
-      if (s.includes("오후")) return 840 * 10000;      // 13:00~23:00 다음, 18:00 이전
-      if (s.includes("저녁")) return 1140 * 10000;     // 18:00~23:00 다음, 23:00~06:00 이전
+      if (s.includes("오후")) return 840 * 10000;
+      if (s.includes("저녁")) return 1140 * 10000;
       if (s.includes("야간") || s.includes("밤")) return 1380 * 10000;
 
       return 9999 * 10000;
     }
 
-    /**
-     * HTML 이스케이프
-     */
     function escapeHTML(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -689,9 +913,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    /**
-     * 쉼표로 구분된 담당자 문자열을 칩 배열로 분리
-     */
     function splitAssignees(str) {
       if (!str) return ["미지정"];
       return String(str)
@@ -700,9 +921,6 @@
         .filter(Boolean);
     }
 
-    /**
-     * 세부내용 포맷팅 (줄바꿈 및 " / " 구분자를 깔끔한 목록 항목으로 변환)
-     */
     function formatDetailLines(text) {
       if (!text) return ["등록된 세부 내용이 없습니다."];
       return String(text)
@@ -712,17 +930,11 @@
         .filter(Boolean);
     }
 
-    /**
-     * 카테고리 스타일 조회
-     */
     function getCategoryStyle(category) {
       const key = String(category || "").trim();
       return CATEGORY_STYLES[key] || DEFAULT_CATEGORY_STYLE;
     }
 
-    /**
-     * 현재 시각 HH:MM 반환
-     */
     function getCurrentTimeLabel() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
@@ -730,8 +942,22 @@
       return `${hh}:${mm}`;
     }
 
+    /**
+     * Apps Script URL 연결 상태 배지 표시
+     */
+    function updateScriptStatusPill() {
+      const pill = document.getElementById("scriptStatusPill");
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim() !== "") {
+        pill.textContent = "시트 영구 저장 연동됨";
+        pill.className = "text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200";
+      } else {
+        pill.textContent = "임시 추가 모드";
+        pill.className = "text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200";
+      }
+    }
+
     // =================================================================
-    // 구글 스프레드시트 실시간 데이터 Fetch
+    // 구글 스프레드시트 실시간 데이터 Fetch (읽기)
     // =================================================================
     async function fetchSheetCSV(sheetId, sheetName) {
       const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&_=${Date.now()}`;
@@ -740,7 +966,6 @@
         throw new Error(`HTTP ${res.status} (${sheetName})`);
       }
       const csvText = await res.text();
-      // 구글 로그인 HTML 페이지가 반환된 경우(비공개 시트 등) 실패 처리
       if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
         throw new Error(`시트 공개 설정 필요 (${sheetName})`);
       }
@@ -767,7 +992,10 @@
       }
     }
 
-    async function loadAllData() {
+    /**
+     * 전체 데이터 로드 (선택적으로 방금 추가한 항목을 다시 찾아 자동 선택)
+     */
+    async function loadAllData(selectMatch = null) {
       const refreshIcon = document.getElementById("refreshIcon");
       refreshIcon.classList.add("animate-spin");
       updateSyncBadge("loading");
@@ -783,7 +1011,6 @@
           fetchSheetCSV(sheetId, "빨래봉사"),
         ]);
 
-        // 유효한 행이 하나라도 있으면 실시간 데이터 적용
         if (scheduleRows.length === 0 && homestayRows.length === 0 && laundryRows.length === 0) {
           throw new Error("시트 데이터 비어 있음");
         }
@@ -821,7 +1048,159 @@
         updateSyncBadge("fallback");
       } finally {
         refreshIcon.classList.remove("animate-spin");
+
+        // 새로고침 후 방금 추가한 항목 자동 선택
+        if (selectMatch) {
+          const found = [...state.schedule].reverse().find(
+            (t) =>
+              t.dateKey === selectMatch.dateKey &&
+              t.time === selectMatch.time &&
+              t.title === selectMatch.title
+          );
+          if (found) {
+            state.selectedTaskId = found.id;
+          }
+        }
+
         renderAll();
+      }
+    }
+
+    // =================================================================
+    // [신규] 빠른 일정 입력 처리 (즉시 화면 반영 + Apps Script 시트 저장/새로고침)
+    // =================================================================
+    function setQuickAddLoading(isLoading) {
+      state.isSubmitting = isLoading;
+      const btn = document.getElementById("quickAddSubmitBtn");
+      const spinner = document.getElementById("submitSpinner");
+      const label = document.getElementById("submitBtnLabel");
+
+      btn.disabled = isLoading;
+      if (isLoading) {
+        spinner.classList.remove("hidden");
+        label.textContent = "저장 중...";
+      } else {
+        spinner.classList.add("hidden");
+        label.textContent = "+ 추가 및 저장";
+      }
+    }
+
+    async function handleQuickAddSubmit(e) {
+      e.preventDefault();
+      if (state.isSubmitting) return;
+
+      const dateVal = document.getElementById("inputDate").value.trim();
+      const timeVal = document.getElementById("inputTime").value.trim();
+      const categoryVal = document.getElementById("inputCategory").value.trim() || "운영";
+      const titleVal = document.getElementById("inputTitle").value.trim();
+      const assigneeVal = document.getElementById("inputAssignee").value.trim();
+      const detailVal = document.getElementById("inputDetail").value.trim();
+
+      // 필수 입력값 검증
+      if (!timeVal) {
+        showToast("시간을 입력하거나 목록에서 선택해 주세요.", "warning");
+        document.getElementById("inputTime").focus();
+        return;
+      }
+      if (!titleVal) {
+        showToast("할일 / 내용을 입력해 주세요.", "warning");
+        document.getElementById("inputTitle").focus();
+        return;
+      }
+      if (!assigneeVal) {
+        showToast("담당자를 입력해 주세요.", "warning");
+        document.getElementById("inputAssignee").focus();
+        return;
+      }
+
+      const normalizedDate = normalizeDateKey(dateVal);
+      const tempId = `task-local-${Date.now()}`;
+      const newTask = {
+        id: tempId,
+        dateKey: normalizedDate,
+        time: timeVal,
+        title: titleVal,
+        assignee: assigneeVal,
+        category: categoryVal,
+        detail: detailVal,
+      };
+
+      // 1. 화면 시간표에 즉시 추가 + 자동 선택 + 하단 패널 표시
+      state.schedule.push(newTask);
+      state.selectedTaskId = tempId;
+      renderTimetable();
+      renderBottomDrawer(newTask);
+
+      // 방금 추가한 칸으로 부드럽게 스크롤
+      requestAnimationFrame(() => {
+        const addedCard = document.querySelector(`[data-task-id="${CSS.escape(tempId)}"]`);
+        if (addedCard) {
+          addedCard.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        }
+      });
+
+      // 입력 필드 초기화 (날짜·구분은 연속 입력 편의를 위해 유지)
+      document.getElementById("inputTitle").value = "";
+      document.getElementById("inputAssignee").value = "";
+      document.getElementById("inputDetail").value = "";
+
+      // 2. APPS_SCRIPT_URL 연결 여부에 따라 영구 저장 또는 임시 안내
+      const scriptUrl = (APPS_SCRIPT_URL || "").trim();
+      if (!scriptUrl) {
+        showToast("화면에 임시 추가되었습니다. 영구 저장하려면 Apps Script 웹앱 URL을 연결해 주세요.", "info", 4800);
+        return;
+      }
+
+      // 3. Apps Script 웹앱으로 POST 전송 후 시트 재동기화
+      setQuickAddLoading(true);
+      try {
+        const payload = {
+          sheet: "전체일정",
+          날짜: normalizedDate,
+          시간: timeVal,
+          할일: titleVal,
+          담당자: assigneeVal,
+          구분: categoryVal,
+          세부내용: detailVal,
+        };
+
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        // 시트 반영을 기다린 뒤 최신 시트 데이터로 자동 새로고침
+        await loadAllData({ dateKey: normalizedDate, time: timeVal, title: titleVal });
+        showToast("구글 시트에 저장되고 일정표가 새로고침되었습니다!", "success");
+      } catch (err) {
+        console.error("Apps Script 저장 오류:", err);
+        showToast("시트 저장 중 오류가 발생했습니다. 화면에는 임시 추가된 상태입니다.", "error", 4500);
+      } finally {
+        setQuickAddLoading(false);
+      }
+    }
+
+    /**
+     * 빠른 입력 바 접기/펼치기 토글
+     */
+    function toggleQuickAddForm() {
+      state.quickAddExpanded = !state.quickAddExpanded;
+      const form = document.getElementById("quickAddForm");
+      const btn = document.getElementById("toggleQuickAddBtn");
+      const chevron = document.getElementById("quickAddChevron");
+
+      btn.setAttribute("aria-expanded", String(state.quickAddExpanded));
+      if (state.quickAddExpanded) {
+        form.classList.remove("hidden");
+        chevron.classList.add("rotate-180");
+      } else {
+        form.classList.add("hidden");
+        chevron.classList.remove("rotate-180");
       }
     }
 
@@ -854,7 +1233,6 @@
         </th>
       `;
       DATE_COLUMNS.forEach((col) => {
-        const isWeekend = col.day === "토" || col.day === "일";
         const dayColor = col.day === "일" ? "text-rose-200" : col.day === "토" ? "text-sky-200" : "text-blue-200";
         headHtml += `
           <th class="sticky top-0 z-20 bg-wyd-navy text-white px-2.5 py-2 border-b border-r border-wyd-navyDark/60 min-w-[138px] sm:min-w-[158px] text-center">
@@ -873,7 +1251,6 @@
 
       uniqueTimes.forEach((timeLabel) => {
         bodyHtml += `<tr class="group">`;
-        // 좌측 고정 시간 열
         bodyHtml += `
           <th class="sticky left-0 z-10 bg-white group-hover:bg-slate-50 text-wyd-navy text-[11px] sm:text-xs font-extrabold px-2 py-2.5 border-b border-r border-slate-200 text-center align-middle shadow-[2px_0_6px_rgba(15,23,42,0.04)]">
             <span class="block leading-tight break-keep">${escapeHTML(timeLabel)}</span>
@@ -999,7 +1376,7 @@
     }
 
     /**
-     * 상세 내용 모달 팝업 열기
+     * 상세 내용 모달 팝업 열기 / 닫기
      */
     function openDetailModal(task) {
       if (!task) return;
@@ -1043,7 +1420,6 @@
       const filterBar = document.getElementById("homestayFilterBar");
       const listEl = document.getElementById("homestayList");
 
-      // 기본 필터 순서 + 시트에 추가된 구분 자동 포함
       const baseCategories = ["전체", "안내", "일정", "체크리스트", "비상연락"];
       const extraCategories = Array.from(
         new Set(state.homestay.map((r) => (r["구분"] || "").trim()).filter(Boolean))
@@ -1154,7 +1530,6 @@
         }
       });
 
-      // 상단 규칙/주의사항 카드
       if (guidelines.length === 0) {
         guidelineSection.classList.add("hidden");
       } else {
@@ -1193,7 +1568,6 @@
           .join("");
       }
 
-      // 하단 회차별 배정 카드
       if (assignments.length === 0) {
         assignmentList.innerHTML = `
           <div class="text-center py-10 bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm font-medium">
@@ -1241,9 +1615,6 @@
       }
     }
 
-    /**
-     * 전체 화면 재렌더링
-     */
     function renderAll() {
       renderTimetable();
       renderHomestay();
@@ -1273,6 +1644,9 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      // Apps Script 연동 상태 배지 초기화
+      updateScriptStatusPill();
+
       // 1. 탭 전환
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -1283,7 +1657,11 @@
         loadAllData();
       });
 
-      // 3. 시간표 칸 클릭 (이벤트 위임)
+      // 3. 빠른 일정 입력 바 접기/펼치기 & 제출
+      document.getElementById("toggleQuickAddBtn").addEventListener("click", toggleQuickAddForm);
+      document.getElementById("quickAddForm").addEventListener("submit", handleQuickAddSubmit);
+
+      // 4. 시간표 칸 클릭 (이벤트 위임)
       document.getElementById("timetableBody").addEventListener("click", (e) => {
         const card = e.target.closest(".task-card");
         if (!card) return;
@@ -1296,7 +1674,7 @@
         renderBottomDrawer(task);
       });
 
-      // 4. 검색 입력 & 지우기
+      // 5. 검색 입력 & 지우기
       const searchInput = document.getElementById("scheduleSearchInput");
       searchInput.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
@@ -1310,7 +1688,7 @@
         searchInput.focus();
       });
 
-      // 5. 상세 내용 모달 열기 / 닫기
+      // 6. 상세 내용 모달 열기 / 닫기
       document.getElementById("openModalBtn").addEventListener("click", () => {
         const task = state.schedule.find((t) => t.id === state.selectedTaskId);
         openDetailModal(task);
@@ -1325,7 +1703,7 @@
         if (e.key === "Escape") closeDetailModal();
       });
 
-      // 6. 홈스테이 필터 클릭 (이벤트 위임)
+      // 7. 홈스테이 필터 클릭
       document.getElementById("homestayFilterBar").addEventListener("click", (e) => {
         const btn = e.target.closest(".hs-filter-btn");
         if (!btn) return;
