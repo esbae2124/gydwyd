@@ -408,7 +408,7 @@
     // =================================================================
     // [설정] Apps Script 웹앱 URL (본인 최신 배포 URL로 맞춰주세요)
     // =================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjEZoR-_FoQMktAmf43llKONNzoJE8vznPyVrBMvaLJjyju-eWvicI0MUs6LT_sGFrTA/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiGhhGjYHzxrsmcuqC33B2kZ9JaTf6vJFe3QkRdIjOheN1ULLA8tatzqtkLCjRHBnq6w/exec";
 
     // 1시간 칸 높이 (px) — 24시간 = 1,344px
     const HOUR_HEIGHT = 56;
@@ -913,4 +913,305 @@
         const laidOut = layoutOverlappingEvents(timedByDate[d.key]);
         const eventsHtml = laidOut
           .map((ev) => {
-            const topPx = (ev.startMin
+            const topPx = (ev.startMin / 60) * HOUR_HEIGHT;
+            const heightPx = Math.max(26, ((ev.endMin - ev.startMin) / 60) * HOUR_HEIGHT - 2);
+            const widthPct = 100 / ev._totalCols;
+            const leftPct = ev._col * widthPct;
+
+            const st = getCategoryStyle(ev.category);
+            const isSelected = ev.id === state.selectedTaskId;
+            const isShort = heightPx < 46;
+
+            return `
+              <button
+                type="button"
+                data-task-id="${escapeHtml(ev.id)}"
+                style="top: ${topPx + 1}px; height: ${heightPx}px; left: calc(${leftPct}% + 2px); width: calc(${widthPct}% - 4px);"
+                class="task-card absolute z-10 text-left rounded-lg px-1.5 py-1 border border-l-[3px] overflow-hidden transition-all cursor-pointer flex flex-col ${
+                  isSelected
+                    ? "bg-amber-50 border-amber-400 border-l-amber-500 ring-2 ring-amber-400/50 shadow-md z-20"
+                    : `${st.bg} ${st.border} hover:shadow-md hover:z-20`
+                }"
+              >
+                <div class="flex items-center justify-between gap-1 shrink-0">
+                  <span class="text-[10px] font-bold text-slate-600 truncate">${escapeHtml(ev.time)}</span>
+                  ${!isShort ? `<span class="text-[9px] font-extrabold px-1 py-0.2 rounded ${st.badge} shrink-0">${escapeHtml(ev.category)}</span>` : ""}
+                </div>
+                <div class="text-[11px] font-extrabold text-slate-900 leading-tight ${isShort ? "truncate" : "line-clamp-2 mt-0.5"}">
+                  ${escapeHtml(ev.title)}
+                </div>
+                ${
+                  !isShort && heightPx >= 64
+                    ? `<div class="mt-0.5 text-[10px] font-medium text-slate-600 truncate">${escapeHtml(ev.assignee || "")}</div>`
+                    : ""
+                }
+              </button>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="relative border-r border-slate-200 bg-white" style="height: ${totalHeight}px;">
+            ${hourGridLinesHtml}
+            ${eventsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const bodyHtml = `
+        <div class="grid" style="${gridColsStyle}">
+          <!-- 좌측 00:00 ~ 23:00 시간 눈금 (Sticky Left) -->
+          <div class="sticky left-0 z-20 bg-slate-50 border-r border-slate-200" style="height: ${totalHeight}px;">
+            ${hourLabelsHtml}
+          </div>
+          ${dayColumnsHtml}
+        </div>
+      `;
+
+      root.innerHTML = headerHtml + untimedRowHtml + bodyHtml;
+
+      // 카드 클릭 시 우측 수정 패널에 로드
+      root.querySelectorAll(".task-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-task-id");
+          const task = state.schedule.find((t) => t.id === id);
+          if (task) setSidePanelToEdit(task);
+        });
+      });
+    }
+
+    // =================================================================
+    // TAB 2 & 3: 홈스테이 / 빨래 봉사 렌더링
+    // =================================================================
+    function renderHomestay() {
+      const filterBar = document.getElementById("homestayFilterBar");
+      const listEl = document.getElementById("homestayList");
+
+      if (!state.homestay || state.homestay.length === 0) {
+        filterBar.innerHTML = "";
+        listEl.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm font-semibold">구글 시트 '홈스테이' 탭에 등록된 안내 항목이 없습니다.</div>`;
+        return;
+      }
+
+      const items = state.homestay.map((row) => ({
+        category: pickField(row, ["구분", "단계", "분류", "카테고리"]) || "안내",
+        title: pickField(row, ["항목", "제목", "할일", "내용"]) || "",
+        detail: pickField(row, ["세부내용", "설명", "상세내용", "비고", "내용"]),
+        assignee: pickField(row, ["담당자", "담당", "주체"]),
+        schedule: pickField(row, ["일정", "시기", "날짜", "기한"]),
+      }));
+
+      const categories = ["전체", ...Array.from(new Set(items.map((i) => i.category)))];
+      if (!categories.includes(state.homestayFilter)) state.homestayFilter = "전체";
+
+      filterBar.innerHTML = categories
+        .map((cat) => {
+          const active = cat === state.homestayFilter;
+          return `<button type="button" data-hs-cat="${escapeHtml(cat)}" class="hs-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${active ? "bg-wyd-navy text-white border-wyd-navy shadow-sm" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">${escapeHtml(cat)}</button>`;
+        })
+        .join("");
+
+      filterBar.querySelectorAll(".hs-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.homestayFilter = btn.getAttribute("data-hs-cat");
+          renderHomestay();
+        });
+      });
+
+      const filtered = state.homestayFilter === "전체" ? items : items.filter((i) => i.category === state.homestayFilter);
+      listEl.innerHTML = filtered
+        .map((item) => `
+          <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-wyd-royalSoft text-wyd-royal border border-blue-200">${escapeHtml(item.category)}</span>
+              ${item.schedule ? `<span class="text-[11px] font-bold text-slate-500">${escapeHtml(item.schedule)}</span>` : ""}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
+            ${item.detail && item.detail !== item.title ? `<p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(item.detail)}</p>` : ""}
+            ${item.assignee ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold text-slate-400">담당</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(item.assignee)}</span></div>` : ""}
+          </article>
+        `)
+        .join("");
+    }
+
+    function renderLaundry() {
+      const guidelineList = document.getElementById("laundryGuidelineList");
+      const assignmentList = document.getElementById("laundryAssignmentList");
+
+      if (!state.laundry || state.laundry.length === 0) {
+        guidelineList.innerHTML = `<div class="col-span-full py-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm font-semibold">구글 시트 '빨래봉사' 탭에 등록된 내용이 없습니다.</div>`;
+        assignmentList.innerHTML = "";
+        return;
+      }
+
+      const guidelines = [];
+      const assignments = [];
+
+      state.laundry.forEach((row) => {
+        const type = pickField(row, ["구분", "유형", "분류"]);
+        const round = pickField(row, ["회차", "날짜", "일자", "일정"]);
+        const title = pickField(row, ["항목", "제목", "할일", "내용"]) || round || type;
+        const staff = pickField(row, ["담당자", "담당", "봉사자", "배정"]);
+        const detail = pickField(row, ["세부내용", "설명", "비고", "주의사항", "내용"]);
+
+        if (/원칙|주의|규칙|안내/.test(type) || (!round && !staff)) {
+          guidelines.push({ type: type || "안내", title, detail });
+        } else {
+          assignments.push({ type, round, title, staff, detail });
+        }
+      });
+
+      guidelineList.innerHTML = guidelines.length
+        ? guidelines.map((g) => `
+            <article class="bg-amber-50/70 rounded-2xl border border-amber-200/80 p-4 space-y-1.5">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300/60">${escapeHtml(g.type)}</span>
+              <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(g.title)}</h3>
+              ${g.detail && g.detail !== g.title ? `<p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(g.detail)}</p>` : ""}
+            </article>
+          `).join("")
+        : `<div class="col-span-full py-6 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs font-semibold">등록된 운영 원칙이 없습니다.</div>`;
+
+      assignmentList.innerHTML = assignments.length
+        ? assignments.map((a) => `
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${a.round ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-wyd-navy text-white">${escapeHtml(a.round)}</span>` : ""}
+                  ${a.type ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wyd-royalSoft text-wyd-royal">${escapeHtml(a.type)}</span>` : ""}
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(a.title)}</h3>
+                ${a.detail && a.detail !== a.title ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.detail)}</p>` : ""}
+              </div>
+              ${a.staff ? `<div class="flex flex-wrap gap-1.5 shrink-0">${splitAssignees(a.staff).map((n) => `<span class="px-2.5 py-1 rounded-xl bg-wyd-navySoft text-wyd-navy text-xs font-bold">${escapeHtml(n)}</span>`).join("")}</div>` : ""}
+            </article>
+          `).join("")
+        : `<div class="py-6 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs font-semibold">등록된 회차별 배정 내역이 없습니다.</div>`;
+    }
+
+    // =================================================================
+    // 탭 전환 & 우측 폼 제출 (추가 / 수정)
+    // =================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.className = isActive
+          ? "tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-wyd-navy text-white shadow-sm"
+          : "tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `panel-${tabName}`);
+      });
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      if (state.isSubmitting) return;
+
+      const dateVal = document.getElementById("inputDate").value.trim();
+      const timeInputEl = document.getElementById("inputTime");
+      const timeVal = formatTimeInput(timeInputEl.value);
+      timeInputEl.value = timeVal;
+
+      const categoryVal = document.getElementById("inputCategory").value.trim() || "운영";
+      const titleVal = document.getElementById("inputTitle").value.trim();
+      const assigneeVal = document.getElementById("inputAssignee").value.trim();
+      const detailVal = document.getElementById("inputDetail").value.trim();
+
+      if (!dateVal) return showToast("날짜를 선택해 주세요.", "warning");
+      if (!timeVal) return showToast("시간을 입력해 주세요.", "warning");
+      if (!titleVal) return showToast("할일 / 내용을 입력해 주세요.", "warning");
+      if (!assigneeVal) return showToast("담당자를 입력해 주세요.", "warning");
+
+      const normalizedDate = normalizeDateKey(dateVal);
+      const editingTask = state.selectedTaskId
+        ? state.schedule.find((t) => t.id === state.selectedTaskId)
+        : null;
+      const isEditMode = Boolean(editingTask && editingTask.rowIndex >= 2);
+
+      setSubmitLoading(true);
+      showToast(isEditMode ? "수정 내용을 시트에 저장 중..." : "새 일정을 시트에 저장 중...", "info", 3000);
+
+      try {
+        const payload = {
+          action: isEditMode ? "update" : "add",
+          rowIndex: isEditMode ? editingTask.rowIndex : null,
+          date: normalizedDate,
+          time: timeVal,
+          task: titleVal,
+          staff: assigneeVal,
+          category: categoryVal,
+          detail: detailVal,
+        };
+
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await loadAllData(
+          isEditMode
+            ? { rowIndex: editingTask.rowIndex }
+            : { dateKey: normalizedDate, time: timeVal, title: titleVal }
+        );
+
+        if (!isEditMode) {
+          setSidePanelToNew();
+        }
+        showToast(isEditMode ? "일정이 수정되었습니다!" : "새 일정이 추가되었습니다!", "success");
+      } catch (err) {
+        console.error("저장 오류:", err);
+        showToast("저장 중 오류가 발생했습니다.", "error", 4000);
+      } finally {
+        setSubmitLoading(false);
+      }
+    }
+
+    // =================================================================
+    // 초기화
+    // =================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", async () => {
+        await loadAllData();
+        showToast("최신 시트 데이터로 새로고침되었습니다.", "success", 2200);
+      });
+
+      document.getElementById("scheduleForm").addEventListener("submit", handleFormSubmit);
+      document.getElementById("resetToNewBtn").addEventListener("click", setSidePanelToNew);
+      document.getElementById("cancelEditBtn").addEventListener("click", setSidePanelToNew);
+
+      document.getElementById("inputTime").addEventListener("blur", (e) => {
+        e.target.value = formatTimeInput(e.target.value);
+      });
+      document.getElementById("inputAssignee").addEventListener("input", (e) => {
+        renderAssigneeChips(e.target.value);
+      });
+
+      const searchInput = document.getElementById("scheduleSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !state.searchQuery);
+        renderTimetable();
+      });
+      clearBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderTimetable();
+        searchInput.focus();
+      });
+
+      loadAllData();
+    });
+  </script>
+</body>
+</html>
