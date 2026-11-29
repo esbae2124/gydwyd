@@ -514,7 +514,7 @@
     // =================================================================
     // [설정] 구글 스프레드시트 ID & Apps Script 웹앱 URL
     // =================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7trqKu0G9eqQXpFb1C_caPhr8WAo-1jRoceBJiljctK3h8Fsd40Wy7Kbfn-evXUacWw/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiGhhGjYHzxrsmcuqC33B2kZ9JaTf6vJFe3QkRdIjOheN1ULLA8tatzqtkLCjRHBnq6w/exec";
     const SHEET_URL_OR_ID = "134j_jlQfJoqbLb0uVjtnTOrghibZlm5OAxCZGb3qWK4";
 
     const DATES = [
@@ -779,25 +779,19 @@
         .filter((obj) => Object.values(obj).some((v) => v !== ""));
     }
 
-    async function loadAllData(focusTarget = null) {
-      const sheetId = extractSheetId(SHEET_URL_OR_ID);
+   async function loadAllData(focusTarget = null) {
+      const scriptUrl = (APPS_SCRIPT_URL || "").trim();
       setSyncBadge("loading", "연동 중...");
 
       try {
-        if (!sheetId) throw new Error("시트 ID 없음");
+        if (!scriptUrl) throw new Error("Apps Script URL 없음");
 
-        const [scheduleRes, homestayRes, laundryRes] = await Promise.allSettled([
-          fetchSheetJSON(sheetId, "전체일정"),
-          fetchSheetJSON(sheetId, "홈스테이"),
-          fetchSheetJSON(sheetId, "빨래봉사"),
-        ]);
-
-        if (scheduleRes.status === "rejected") {
-          throw scheduleRes.reason;
-        }
+        const res = await fetch(`${scriptUrl}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
         const validDateKeys = new Set(DATES.map((d) => d.key));
-        state.schedule = (scheduleRes.value || [])
+        state.schedule = (data.schedule || [])
           .map((row, idx) => {
             const rawDate = pickField(row, ["날짜", "일자", "date", "Date"]);
             const dateKey = normalizeDateKey(rawDate);
@@ -818,8 +812,8 @@
           })
           .filter((item) => validDateKeys.has(item.dateKey) && item.time && item.title);
 
-        state.homestay = homestayRes.status === "fulfilled" ? homestayRes.value || [] : [];
-        state.laundry = laundryRes.status === "fulfilled" ? laundryRes.value || [] : [];
+        state.homestay = data.homestay || [];
+        state.laundry = data.laundry || [];
 
         if (focusTarget) {
           const matched = state.schedule.find(
@@ -841,10 +835,9 @@
       } catch (err) {
         console.error("시트 불러오기 실패:", err);
         setSyncBadge("offline", "연동 오류");
-        showToast("구글 시트를 불러오지 못했습니다. 시트 공개 설정을 확인해 주세요.", "error", 4500);
+        showToast("구글 시트를 불러오지 못했습니다. 웹앱 배포 상태를 확인해 주세요.", "error", 4500);
       }
     }
-
     // =================================================================
     // TAB 1: 전체 일정표 렌더링
     // =================================================================
