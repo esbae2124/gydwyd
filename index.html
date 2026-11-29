@@ -5,35 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 서울 WYD 본당 봉사 일정표</title>
 
-  <!-- 즐겨찾기 및 브라우저 탭 아이콘 (WYD 파란색 그라데이션 SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22' letter-spacing='-0.5'%3EWYD%3C/text%3E%3C/svg%3E" />
 
-  <!-- OG 메타태그 -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2027 서울 WYD 본당 봉사 일정표" />
   <meta property="og:description" content="8월 2일(월)~8월 9일(월) 봉사 일정, 담당자 확인, 홈스테이 및 빨래 봉사 실시간 안내" />
 
-  <!-- Pretendard & Noto Sans KR -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            wyd: {
-              navy: '#1E3A5F',
-              navyDark: '#142842',
-              navySoft: '#EEF3F9',
-              royal: '#2563EB',
-              royalSoft: '#EFF6FF',
-            },
+            wyd: { navy: '#1E3A5F', navyDark: '#142842', navySoft: '#EEF3F9', royal: '#2563EB', royalSoft: '#EFF6FF' },
           },
           fontFamily: {
             sans: ['"Pretendard Variable"', 'Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -55,53 +45,39 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
     .animate-toast { animation: toastSlideIn 0.22s ease-out forwards; }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden select-none">
 
   <div class="flex flex-col h-[100dvh] w-full max-w-full overflow-hidden">
 
-    <!-- 1. 상단 헤더 & 3단 탭 네비게이션 -->
+    <!-- 1. 상단 헤더 -->
     <header class="shrink-0 bg-white border-b border-slate-200 shadow-sm z-40">
       <div class="max-w-[1440px] mx-auto px-3.5 sm:px-5 pt-3 pb-2.5">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wyd-navy to-wyd-royal text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
-              WYD
-            </div>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wyd-navy to-wyd-royal text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">WYD</div>
             <div class="min-w-0">
-              <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
-                2027 서울 WYD 본당 봉사 일정표
-              </h1>
-              <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
-                8월 2일(월) ~ 8월 9일(월)
-              </p>
+              <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">2027 서울 WYD 본당 봉사 일정표</h1>
+              <p class="text-[11px] sm:text-xs text-slate-500 font-medium">8월 2일(월) ~ 8월 9일(월)</p>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <!-- 실시간 연동 배지 -->
             <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border bg-blue-50 text-blue-700 border-blue-200">
               <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
               <span id="syncStatusText">연동 중...</span>
             </span>
 
-            <!-- 새로고침 버튼 -->
-            <button id="refreshBtn" type="button" title="새로고침" aria-label="새로고침" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer">
+            <button id="refreshBtn" type="button" title="새로고침" aria-label="새로고침" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-bold cursor-pointer">
               <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span class="hidden md:inline">새로고침</span>
             </button>
 
-            <!-- 우측 상단 수정모드 전환 버튼 -->
-            <button id="editModeToggleBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-wyd-navy bg-wyd-navy hover:bg-wyd-navyDark text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition-colors cursor-pointer">
+            <button id="editModeToggleBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-wyd-navy bg-wyd-navy hover:bg-wyd-navyDark text-white text-[11px] sm:text-xs font-extrabold shadow-sm cursor-pointer">
               <span id="editModeIcon">🔒</span>
               <span id="editModeBtnLabel">수정모드</span>
             </button>
@@ -109,14 +85,14 @@
         </div>
 
         <nav class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl" role="tablist">
-          <button type="button" role="tab" data-tab="schedule" aria-selected="true" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-wyd-navy text-white shadow-sm">전체 일정표</button>
-          <button type="button" role="tab" data-tab="homestay" aria-selected="false" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900">홈스테이</button>
-          <button type="button" role="tab" data-tab="laundry" aria-selected="false" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900">빨래 봉사</button>
+          <button type="button" role="tab" data-tab="schedule" aria-selected="true" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-wyd-navy text-white shadow-sm">전체 일정표</button>
+          <button type="button" role="tab" data-tab="homestay" aria-selected="false" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer text-slate-600 hover:text-slate-900">홈스테이</button>
+          <button type="button" role="tab" data-tab="laundry" aria-selected="false" class="tab-btn flex items-center justify-center py-2 px-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer text-slate-600 hover:text-slate-900">빨래 봉사</button>
         </nav>
       </div>
     </header>
 
-    <!-- 2. 메인 콘텐츠 영역 -->
+    <!-- 2. 메인 콘텐츠 -->
     <main class="flex-1 min-h-0 flex flex-col overflow-hidden relative">
 
       <!-- TAB 1: 전체 일정표 -->
@@ -130,13 +106,13 @@
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <input id="scheduleSearchInput" type="text" placeholder="담당자 이름 또는 할일 검색 (예: 보안, 교리교육, 조식)" class="w-full pl-9 pr-16 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 focus:border-wyd-royal select-text" />
+                <input id="scheduleSearchInput" type="text" placeholder="담당자 이름 또는 할일 검색 (예: 보안, 교리교육, 조식)" class="w-full pl-9 pr-16 py-1.5 sm:py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 select-text" />
                 <button id="clearSearchBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-800 bg-slate-200/70 rounded-lg cursor-pointer">지우기</button>
               </div>
               <div class="flex items-center justify-between sm:justify-end gap-2 text-[11px] font-semibold text-slate-500 shrink-0">
                 <span id="searchCountBadge" class="hidden px-2.5 py-1 rounded-full bg-wyd-royalSoft text-wyd-royal border border-blue-200 font-bold">0건 일치</span>
                 <span id="modeGuideText" class="text-slate-400">일정 칸을 클릭하면 상세 내용을 볼 수 있습니다</span>
-                <button id="pcOpenPanelBtn" type="button" class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-wyd-royal hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer">+ 입력창 열기</button>
+                <button id="pcOpenPanelBtn" type="button" class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-wyd-royal hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm cursor-pointer">+ 입력창 열기</button>
               </div>
             </div>
           </div>
@@ -146,9 +122,8 @@
           </div>
         </div>
 
-        <!-- 우측(PC) / 하단(모바일): 상세 보기(보기모드) OR 입력/수정(수정모드) 패널 -->
+        <!-- 우측(PC) / 하단(모바일) 패널 -->
         <aside id="sidePanel" class="hidden shrink-0 w-full lg:w-[350px] xl:w-[380px] bg-white border-t-2 lg:border-t-0 lg:border-l border-slate-200 flex flex-col overflow-hidden shadow-[0_-4px_16px_rgba(15,23,42,0.08)] lg:shadow-none z-30">
-          <!-- 패널 헤더 -->
           <div id="sidePanelHeader" class="shrink-0 px-4 py-2.5 sm:py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2 cursor-pointer lg:cursor-default">
             <div class="flex items-center gap-2 min-w-0">
               <span id="panelModeBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-wyd-navy text-white shrink-0">상세 보기</span>
@@ -166,7 +141,7 @@
             </div>
           </div>
 
-          <!-- [A] 보기모드 전용: 읽기 전용 상세 카드 -->
+          <!-- [A] 보기모드 상세 -->
           <div id="viewDetailBody" class="hidden flex-1 max-h-[45dvh] lg:max-h-none overflow-y-auto grid-scroll p-4 space-y-3.5 select-text">
             <div class="flex flex-wrap items-center gap-1.5">
               <span id="viewCategory" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
@@ -183,7 +158,7 @@
             </div>
           </div>
 
-          <!-- [B] 수정모드 전용: 입력 / 수정 폼 -->
+          <!-- [B] 수정모드 폼 -->
           <form id="scheduleForm" class="hidden flex-1 max-h-[45dvh] lg:max-h-none overflow-y-auto grid-scroll p-4 space-y-3" novalidate>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
@@ -241,14 +216,17 @@
             </div>
 
             <div class="pt-1 flex items-center gap-2">
-              <button id="submitBtn" type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-wyd-royal hover:bg-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer">
+              <button id="submitBtn" type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-wyd-royal hover:bg-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
                 <svg id="submitSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                 </svg>
                 <span id="submitBtnLabel">+ 새 일정 추가 및 저장</span>
               </button>
-              <button id="cancelEditBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">취소</button>
+
+              <!-- 기존 일정 선택 시에만 노출되는 삭제 버튼 -->
+              <button id="deleteBtn" type="button" class="hidden px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-extrabold cursor-pointer">삭제</button>
+              <button id="cancelEditBtn" type="button" class="hidden px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">취소</button>
             </div>
           </form>
         </aside>
@@ -296,7 +274,7 @@
     <form id="passwordForm" class="w-full max-w-xs bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
       <div class="space-y-1">
         <h3 class="text-base font-extrabold text-slate-900">🔒 수정모드 비밀번호 확인</h3>
-        <p class="text-xs text-slate-500">일정을 추가하거나 수정하려면 관리자 비밀번호를 입력해 주세요.</p>
+        <p class="text-xs text-slate-500">일정을 추가·수정·삭제하려면 비밀번호를 입력해 주세요.</p>
       </div>
       <div>
         <input id="passwordInput" type="password" inputmode="numeric" placeholder="비밀번호 입력" autocomplete="off" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-wyd-royal/30 select-text" />
@@ -309,6 +287,21 @@
     </form>
   </div>
 
+  <!-- 일정 삭제 확인 모달 -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-xs bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-extrabold text-rose-700">일정을 삭제할까요?</h3>
+        <p id="deleteTargetSummary" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-2.5 break-keep"></p>
+        <p class="text-[11px] text-slate-500">구글 시트에서 해당 행이 바로 삭제되며 되돌릴 수 없습니다.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">취소</button>
+        <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">삭제하기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림 -->
   <div id="toastContainer" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] sm:max-w-md pointer-events-none" role="status" aria-live="polite">
     <div id="toastBox" class="animate-toast flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold">
@@ -318,13 +311,10 @@
   </div>
 
   <script>
-    // =================================================================
-    // [설정] Apps Script 웹앱 URL & 수정모드 비밀번호
-    // =================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjEZoR-_FoQMktAmf43llKONNzoJE8vznPyVrBMvaLJjyju-eWvicI0MUs6LT_sGFrTA/exec";
-    const EDIT_PASSWORD = "2027"; // 원하는 비밀번호로 변경 가능
-
+    const EDIT_PASSWORD = "2027";
     const HOUR_HEIGHT = 56;
+
     const DATES = [
       { key: "8/2", iso: "2027-08-02", label: "8/2", day: "월" },
       { key: "8/3", iso: "2027-08-03", label: "8/3", day: "화" },
@@ -354,7 +344,7 @@
 
     const state = {
       activeTab: "schedule",
-      isEditMode: false, // 기본값: 보기모드
+      isEditMode: false,
       isPanelOpen: false,
       schedule: [],
       homestay: [],
@@ -367,7 +357,6 @@
       toastTimer: null,
     };
 
-    // 유틸리티
     const escapeHtml = (str) => String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const getCategoryStyle = (cat) => CATEGORY_STYLES[cat] || { bg: "bg-slate-50/95", border: "border-slate-300 border-l-slate-500", badge: "bg-slate-200 text-slate-700" };
     const splitAssignees = (str) => String(str || "").split(/[,/·]+/).map((s) => s.trim()).filter(Boolean);
@@ -433,9 +422,7 @@
       return out;
     }
 
-    // =================================================================
-    // 보기모드 <-> 수정모드 전환 및 패널 가시성 제어
-    // =================================================================
+    // 보기모드 <-> 수정모드 UI
     function updateEditModeUI() {
       const btn = document.getElementById("editModeToggleBtn");
       const icon = document.getElementById("editModeIcon");
@@ -443,12 +430,12 @@
       const guide = document.getElementById("modeGuideText");
 
       if (state.isEditMode) {
-        btn.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-amber-500 bg-amber-500 hover:bg-amber-600 text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition-colors cursor-pointer";
+        btn.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-amber-500 bg-amber-500 hover:bg-amber-600 text-white text-[11px] sm:text-xs font-extrabold shadow-sm cursor-pointer";
         icon.textContent = "🔓";
         label.textContent = "보기모드로";
-        guide.textContent = "수정모드: 일정 칸을 클릭해 수정하거나 새 일정을 추가하세요";
+        guide.textContent = "수정모드: 일정 칸을 클릭해 수정·삭제하거나 새 일정을 추가하세요";
       } else {
-        btn.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-wyd-navy bg-wyd-navy hover:bg-wyd-navyDark text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition-colors cursor-pointer";
+        btn.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-wyd-navy bg-wyd-navy hover:bg-wyd-navyDark text-white text-[11px] sm:text-xs font-extrabold shadow-sm cursor-pointer";
         icon.textContent = "🔒";
         label.textContent = "수정모드";
         guide.textContent = "일정 칸을 클릭하면 상세 내용을 볼 수 있습니다";
@@ -466,7 +453,6 @@
       const isDesktop = window.innerWidth >= 1024;
 
       if (!state.isEditMode) {
-        // 보기모드: 선택한 일정이 있을 때만 읽기 전용 상세 패널 표시
         form.classList.add("hidden");
         pcOpenBtn.classList.add("hidden");
         pcOpenBtn.classList.remove("inline-flex");
@@ -478,7 +464,6 @@
         return;
       }
 
-      // 수정모드: PC/모바일 접기·펴기 지원
       viewBody.classList.add("hidden");
       if (isDesktop) {
         form.classList.remove("hidden");
@@ -505,10 +490,7 @@
       modal.classList.remove("hidden");
       setTimeout(() => input.focus(), 50);
     }
-
-    function closePasswordModal() {
-      document.getElementById("passwordModal").classList.add("hidden");
-    }
+    const closePasswordModal = () => document.getElementById("passwordModal").classList.add("hidden");
 
     function enterEditMode() {
       state.isEditMode = true;
@@ -529,12 +511,10 @@
       showToast("보기모드(읽기 전용)로 전환되었습니다.", "info", 2200);
     }
 
-    // 보기모드 상세 표시
     function openViewDetail(task) {
       if (!task) return;
       state.selectedTaskId = task.id;
       state.isPanelOpen = true;
-
       document.getElementById("sidePanelHeader").className = "shrink-0 px-4 py-2.5 sm:py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2";
       document.getElementById("panelModeBadge").className = "px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-wyd-navy text-white shrink-0";
       document.getElementById("panelModeBadge").textContent = "상세 보기";
@@ -545,22 +525,17 @@
       const catEl = document.getElementById("viewCategory");
       catEl.className = `text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${st.badge}`;
       catEl.textContent = task.category;
-
       document.getElementById("viewDateTime").textContent = `${DATE_LABEL[task.dateKey] || task.dateKey} · ${task.time}`;
       document.getElementById("viewTitle").textContent = task.title;
-
       const assignees = splitAssignees(task.assignee);
       document.getElementById("viewAssignees").innerHTML = assignees.length
         ? assignees.map((n) => `<span class="px-2.5 py-1 rounded-xl bg-wyd-navySoft text-wyd-navy text-xs font-bold">${escapeHtml(n)}</span>`).join("")
         : `<span class="text-xs text-slate-400">담당자 미정</span>`;
-
       document.getElementById("viewDetailText").textContent = task.detail || "등록된 세부 업무 내용이 없습니다.";
-
       applyPanelVisibility();
       renderTimetable();
     }
 
-    // 수정모드: 새 일정
     function setSidePanelToNew() {
       state.selectedTaskId = null;
       document.getElementById("sidePanelHeader").className = "shrink-0 px-4 py-2.5 sm:py-3 bg-wyd-navySoft/80 border-b border-slate-200 flex items-center justify-between gap-2 cursor-pointer lg:cursor-default";
@@ -568,8 +543,9 @@
       document.getElementById("panelModeBadge").textContent = "새 일정";
       document.getElementById("panelModeTitle").textContent = "새 일정 입력";
       document.getElementById("resetToNewBtn").classList.add("hidden");
+      document.getElementById("deleteBtn").classList.add("hidden");
       document.getElementById("cancelEditBtn").classList.add("hidden");
-      document.getElementById("submitBtn").className = "flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-wyd-royal hover:bg-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer";
+      document.getElementById("submitBtn").className = "flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-wyd-royal hover:bg-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer";
       document.getElementById("submitBtnLabel").textContent = "+ 새 일정 추가 및 저장";
       document.getElementById("inputTime").value = "";
       document.getElementById("inputTitle").value = "";
@@ -579,7 +555,6 @@
       renderTimetable();
     }
 
-    // 수정모드: 기존 일정 수정
     function setSidePanelToEdit(task) {
       if (!task) return;
       state.selectedTaskId = task.id;
@@ -589,9 +564,10 @@
       document.getElementById("panelModeBadge").textContent = "수정 모드";
       document.getElementById("panelModeTitle").textContent = "선택한 일정 수정";
       document.getElementById("resetToNewBtn").classList.remove("hidden");
+      document.getElementById("deleteBtn").classList.remove("hidden");
       document.getElementById("cancelEditBtn").classList.remove("hidden");
-      document.getElementById("submitBtn").className = "flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-wyd-navy hover:bg-wyd-navyDark disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer";
-      document.getElementById("submitBtnLabel").textContent = "수정 내용 저장";
+      document.getElementById("submitBtn").className = "flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-wyd-navy hover:bg-wyd-navyDark disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer";
+      document.getElementById("submitBtnLabel").textContent = "수정 저장";
 
       document.getElementById("inputDate").value = KEY_TO_ISO[task.dateKey] || "2027-08-02";
       document.getElementById("inputCategory").value = CATEGORY_STYLES[task.category] ? task.category : "운영";
@@ -605,7 +581,6 @@
       renderTimetable();
     }
 
-    // UI 피드백
     function showToast(message, type = "info", duration = 2800) {
       const container = document.getElementById("toastContainer");
       const box = document.getElementById("toastBox");
@@ -644,11 +619,14 @@
       document.getElementById("syncStatusText").textContent = text;
     }
 
-    function setSubmitLoading(isLoading) {
+    function setSubmitLoading(isLoading, customLabel = null) {
       state.isSubmitting = isLoading;
       document.getElementById("submitBtn").disabled = isLoading;
+      document.getElementById("deleteBtn").disabled = isLoading;
       document.getElementById("submitSpinner").classList.toggle("hidden", !isLoading);
-      document.getElementById("submitBtnLabel").textContent = isLoading ? "저장 중..." : state.selectedTaskId ? "수정 내용 저장" : "+ 새 일정 추가 및 저장";
+      document.getElementById("submitBtnLabel").textContent = isLoading
+        ? (customLabel || "처리 중...")
+        : (state.selectedTaskId ? "수정 저장" : "+ 새 일정 추가 및 저장");
     }
 
     function renderAssigneeChips(str) {
@@ -801,7 +779,7 @@
       aList.innerHTML = as.length ? as.map((a) => `<article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="space-y-1"><div class="flex flex-wrap gap-1.5">${a.round ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-wyd-navy text-white">${escapeHtml(a.round)}</span>` : ""}${a.type ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wyd-royalSoft text-wyd-royal">${escapeHtml(a.type)}</span>` : ""}</div><h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(a.title)}</h3>${a.detail && a.detail !== a.title ? `<p class="text-xs text-slate-600">${escapeHtml(a.detail)}</p>` : ""}</div>${a.staff ? `<div class="flex flex-wrap gap-1.5 shrink-0">${splitAssignees(a.staff).map((n) => `<span class="px-2.5 py-1 rounded-xl bg-wyd-navySoft text-wyd-navy text-xs font-bold">${escapeHtml(n)}</span>`).join("")}</div>` : ""}</article>`).join("") : `<div class="py-6 text-center bg-white rounded-2xl border text-slate-400 text-xs">등록된 회차별 배정 내역이 없습니다.</div>`;
     }
 
-    // 폼 제출
+    // 추가 / 수정 저장
     async function handleFormSubmit(e) {
       e.preventDefault();
       if (!state.isEditMode || state.isSubmitting) return;
@@ -823,7 +801,7 @@
       const editingTask = state.selectedTaskId ? state.schedule.find((t) => t.id === state.selectedTaskId) : null;
       const isEdit = Boolean(editingTask && editingTask.rowIndex >= 2);
 
-      setSubmitLoading(true);
+      setSubmitLoading(true, "저장 중...");
       showToast(isEdit ? "수정 내용을 시트에 저장 중..." : "새 일정을 시트에 저장 중...", "info", 3000);
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -844,22 +822,48 @@
       }
     }
 
+    // 선택한 일정 삭제
+    async function executeDeleteTask() {
+      if (!state.isEditMode || state.isSubmitting) return;
+      const target = state.schedule.find((t) => t.id === state.selectedTaskId);
+      if (!target || target.rowIndex < 2) return;
+
+      document.getElementById("deleteModal").classList.add("hidden");
+      setSubmitLoading(true, "삭제 중...");
+      showToast("구글 시트에서 일정을 삭제 중...", "info", 3000);
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete", rowIndex: target.rowIndex }),
+        });
+        await new Promise((r) => setTimeout(r, 1500));
+        setSidePanelToNew();
+        await loadAllData();
+        showToast("일정이 삭제되었습니다.", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("삭제 중 오류가 발생했습니다.", "error", 4000);
+      } finally {
+        setSubmitLoading(false);
+      }
+    }
+
     // 초기화
     document.addEventListener("DOMContentLoaded", () => {
       updateEditModeUI();
       window.addEventListener("resize", applyPanelVisibility);
 
-      // 우측 상단 수정모드 버튼
       document.getElementById("editModeToggleBtn").addEventListener("click", () => {
         if (state.isEditMode) exitEditMode();
         else openPasswordModal();
       });
 
-      // 비밀번호 확인 모달
       document.getElementById("passwordForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const val = document.getElementById("passwordInput").value.trim();
-        if (val === EDIT_PASSWORD) {
+        if (document.getElementById("passwordInput").value.trim() === EDIT_PASSWORD) {
           closePasswordModal();
           enterEditMode();
         } else {
@@ -868,11 +872,19 @@
         }
       });
       document.getElementById("cancelPasswordBtn").addEventListener("click", closePasswordModal);
-      document.getElementById("passwordModal").addEventListener("click", (e) => {
-        if (e.target.id === "passwordModal") closePasswordModal();
-      });
+      document.getElementById("passwordModal").addEventListener("click", (e) => { if (e.target.id === "passwordModal") closePasswordModal(); });
 
-      // 패널 접기 / 닫기
+      // 삭제 모달 이벤트
+      document.getElementById("deleteBtn").addEventListener("click", () => {
+        const target = state.schedule.find((t) => t.id === state.selectedTaskId);
+        if (!target) return;
+        document.getElementById("deleteTargetSummary").textContent = `${DATE_LABEL[target.dateKey] || target.dateKey} ${target.time} · ${target.title}`;
+        document.getElementById("deleteModal").classList.remove("hidden");
+      });
+      document.getElementById("cancelDeleteBtn").addEventListener("click", () => document.getElementById("deleteModal").classList.add("hidden"));
+      document.getElementById("deleteModal").addEventListener("click", (e) => { if (e.target.id === "deleteModal") document.getElementById("deleteModal").classList.add("hidden"); });
+      document.getElementById("confirmDeleteBtn").addEventListener("click", executeDeleteTask);
+
       document.getElementById("togglePanelBtn").addEventListener("click", (e) => {
         e.stopPropagation();
         if (!state.isEditMode) {
@@ -891,12 +903,8 @@
           applyPanelVisibility();
         }
       });
-      document.getElementById("pcOpenPanelBtn").addEventListener("click", () => {
-        state.isPanelOpen = true;
-        applyPanelVisibility();
-      });
+      document.getElementById("pcOpenPanelBtn").addEventListener("click", () => { state.isPanelOpen = true; applyPanelVisibility(); });
 
-      // 탭 & 새로고침
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const tab = btn.getAttribute("data-tab");
@@ -915,7 +923,6 @@
         showToast("최신 시트 데이터로 새로고침되었습니다.", "success", 2000);
       });
 
-      // 폼 & 검색
       document.getElementById("scheduleForm").addEventListener("submit", handleFormSubmit);
       document.getElementById("resetToNewBtn").addEventListener("click", (e) => { e.stopPropagation(); setSidePanelToNew(); });
       document.getElementById("cancelEditBtn").addEventListener("click", setSidePanelToNew);
