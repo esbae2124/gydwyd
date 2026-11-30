@@ -117,7 +117,7 @@
           </div>
 
           <div id="timetableWrapper" class="flex-1 min-h-0 overflow-auto grid-scroll bg-white relative">
-            <div id="calendarGridRoot" class="min-w-[1580px]"></div>
+            <div id="calendarGridRoot" class="min-w-[1140px]"></div>
           </div>
         </div>
 
@@ -399,7 +399,7 @@
       const matches = [...String(timeStr || "").trim().matchAll(/(\d{1,2})\s*:\s*(\d{2})/g)];
       if (!matches.length) return null;
       const startMin = Math.max(0, Math.min(1440, parseInt(matches[0][1], 10) * 60 + parseInt(matches[0][2], 10)));
-      let endMin = matches.length >= 2 ? parseInt(matches[1][1], 10) * 60 + parseInt(matches[1][2], 10) : Math.min(1440, startMin + 30);
+      let endMin = matches.length >= 2 ? parseInt(matches[1][1], 10) * 60 + parseInt(matches[1][2], 10) : Math.min(1440, startMin + 60);
       if (endMin <= startMin) endMin = 1440;
       if (endMin - startMin < 30) endMin = Math.min(1440, startMin + 30);
       return { startMin, endMin };
@@ -702,7 +702,7 @@
       });
 
       const totalHeight = HOUR_HEIGHT * 24;
-      const colsStyle = "grid-template-columns: 64px repeat(8, minmax(190px, 1fr));";
+      const colsStyle = "grid-template-columns: 64px repeat(8, minmax(136px, 1fr));";
 
       const headerHtml = `<div class="sticky top-0 z-30 grid bg-wyd-navy text-white border-b border-wyd-navyDark shadow-sm" style="${colsStyle}">
         <div class="sticky left-0 z-40 bg-wyd-navy text-[11px] font-extrabold flex items-center justify-center py-2.5 border-r border-white/15">시간</div>
