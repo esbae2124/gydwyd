@@ -710,7 +710,7 @@
       </div>`;
 
       const untimedHtml = hasAnyUntimed ? `<div class="grid bg-slate-50 border-b-2 border-slate-200" style="${colsStyle}">
-        <div class="sticky left-0 z-20 bg-slate-100 border-r border-slate-200 flex items-center justify-center text-[10px] font-extrabold text-slate-500 p-1.5">기타</div>
+        <div class="sticky left-0 z-20 bg-slate-100 border-r border-slate-200 flex items-center justify-center text-[10px] font-extrabold text-slate-500 p-1.5">개요</div>
         ${DATES.map((d) => `<div class="border-r border-slate-200 p-1 space-y-1">${untimedByDate[d.key].map((task) => {
           const st = getCategoryStyle(task.category);
           const isSel = task.id === state.selectedTaskId;
