@@ -727,7 +727,7 @@
           const isSel = task.id === state.selectedTaskId;
           return `<button type="button" data-task-id="${escapeHtml(task.id)}" class="task-card w-full text-left rounded-lg px-2 py-1 border border-l-4 cursor-pointer ${st.bg} ${st.border} ${isSel ? "ring-2 ring-amber-400 !bg-amber-50" : "hover:brightness-95"}">
             <div class="text-[10px] font-bold text-slate-500 truncate">${escapeHtml(task.time)}</div>
-            <div class="text-[11px] font-extrabold text-slate-900 truncate">${escapeHtml(task.title)}</div>
+            <div class="text-[11px] font-extrabold text-slate-900 leading-tight truncate mt-0.5">${escapeHtml(ev.title)}</div>
             ${renderStaffBadges(task.assignee, 3)}
           </button>`;
         }).join("")}</div>`).join("")}
